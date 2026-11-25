@@ -10,3 +10,6 @@ dist/assets/04 - Enigma Brown/**/*.png
 
 # Optional: exclude legacy binary/archive file
 sheba-site/
+
+# Stray nested clone of the GitHub repo
+sheba-project/
