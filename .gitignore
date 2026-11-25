@@ -3,6 +3,13 @@
 .env.*
 !.env.example
 
+# Node modules and dependencies
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
 # Exclude raw high-res source folders (live web assets live in dist/assets/brand/ and dist/assets/products/)
 dist/assets/01 - Intrigue Pink/
 dist/assets/02 - Dynasty Green/
