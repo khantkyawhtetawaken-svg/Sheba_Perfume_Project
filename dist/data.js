@@ -506,7 +506,7 @@ window.SHEBA_ARCHIVE = {
       muse: {
         name: 'Amara',
         role: 'Sovereign of the Golden Nile',
-        portrait: 'assets/products/intense-gold/images/intense-gold-muse-portrait.jpg?v=2',
+        portrait: 'assets/products/intense-gold/images/intense-gold-muse-portrait.jpg?v=3',
         sheet: 'assets/products/intense-gold/images/intense-gold-muse-sheet.jpg',
         quote: 'Intense doesn’t enter quietly. It leaves a trace.',
       },
@@ -565,7 +565,7 @@ window.SHEBA_ARCHIVE = {
         { label: 'With Ingredients', src: 'assets/products/intense-gold/images/intense-gold-bottle-spices.jpg' },
         { label: 'Editorial Hold', src: 'assets/products/intense-gold/images/intense-gold-editorial-01.jpg' },
         { label: 'Dusk Dunes', src: 'assets/products/intense-gold/images/intense-gold-editorial-02.jpg' },
-        { label: 'Amara Portrait', src: 'assets/products/intense-gold/images/intense-gold-muse-portrait.jpg?v=2' },
+        { label: 'Amara Portrait', src: 'assets/products/intense-gold/images/intense-gold-muse-portrait.jpg?v=3' },
         { label: 'Outer Presentation', src: 'assets/products/intense-gold/images/intense-gold-box-outer-studio.jpg' },
         { label: 'Open Coffret', src: 'assets/products/intense-gold/images/intense-gold-box-open-scene.jpg' },
       ],
