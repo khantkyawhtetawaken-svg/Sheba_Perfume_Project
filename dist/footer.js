@@ -20,21 +20,83 @@
     }, 5200);
   }
 
-  // Mobile menu toggle
+  // Mobile menu drawer (Potion Paris-style dropdown combining both nav groups + currency selector)
   const header = document.querySelector('.site-header');
   const mobileBtn = document.querySelector('.mobile-menu');
+  let drawerCurrencySlot = null;
+
   if (header && mobileBtn) {
-    mobileBtn.addEventListener('click', () => {
+    let drawer = header.querySelector('.mobile-drawer');
+    if (!drawer) {
+      drawer = document.createElement('div');
+      drawer.className = 'mobile-drawer';
+      drawer.id = 'mobile-drawer';
+      drawer.setAttribute('aria-label', 'Mobile navigation');
+
+      const leftLinks = Array.from(header.querySelectorAll('.header-nav-left a'));
+      const rightLinks = Array.from(header.querySelectorAll('.header-nav-right a'));
+
+      const primaryGroup = document.createElement('nav');
+      primaryGroup.className = 'mobile-drawer-group';
+      primaryGroup.setAttribute('aria-label', 'Primary sections');
+      leftLinks.forEach((link) => {
+        const clone = link.cloneNode(true);
+        primaryGroup.append(clone);
+      });
+
+      const secondaryGroup = document.createElement('nav');
+      secondaryGroup.className = 'mobile-drawer-group';
+      secondaryGroup.setAttribute('aria-label', 'Maison sections');
+      rightLinks.forEach((link) => {
+        const clone = link.cloneNode(true);
+        secondaryGroup.append(clone);
+      });
+
+      const divider1 = document.createElement('div');
+      divider1.className = 'mobile-drawer-divider';
+      divider1.setAttribute('aria-hidden', 'true');
+
+      const divider2 = document.createElement('div');
+      divider2.className = 'mobile-drawer-divider';
+      divider2.setAttribute('aria-hidden', 'true');
+
+      const currencyWrap = document.createElement('div');
+      currencyWrap.className = 'mobile-drawer-currency';
+      const currencyLabel = document.createElement('span');
+      currencyLabel.className = 'mobile-drawer-label';
+      currencyLabel.textContent = 'CURRENCY & REGION';
+      drawerCurrencySlot = document.createElement('div');
+      currencyWrap.append(currencyLabel, drawerCurrencySlot);
+
+      drawer.append(primaryGroup, divider1, secondaryGroup, divider2, currencyWrap);
+      header.append(drawer);
+    }
+
+    mobileBtn.setAttribute('aria-controls', 'mobile-drawer');
+
+    const closeMobileMenu = () => {
+      if (!header.classList.contains('menu-open')) return;
+      header.classList.remove('menu-open');
+      mobileBtn.setAttribute('aria-expanded', 'false');
+      mobileBtn.setAttribute('aria-label', 'Open navigation');
+      mobileBtn.textContent = '☰';
+    };
+
+    mobileBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
       const open = header.classList.toggle('menu-open');
       mobileBtn.setAttribute('aria-expanded', String(open));
+      mobileBtn.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
       mobileBtn.textContent = open ? '✕' : '☰';
     });
-    header.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => {
-        header.classList.remove('menu-open');
-        mobileBtn.setAttribute('aria-expanded', 'false');
-        mobileBtn.textContent = '☰';
-      });
+
+    drawer.addEventListener('click', (e) => e.stopPropagation());
+    drawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', closeMobileMenu);
+    });
+    document.addEventListener('click', closeMobileMenu);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMobileMenu();
     });
   }
 
@@ -209,12 +271,15 @@
     syncTrigger();
   }
 
-  // Mount Header Currency Selector right before the Saved button
+  // Mount Header Currency Selector right before the Saved button (desktop) & inside mobile drawer
   const savedBtn = document.querySelector('#saved-trigger');
   if (savedBtn && savedBtn.parentElement && !document.querySelector('.pp-loc--header')) {
     const headerLoc = document.createElement('div');
     savedBtn.parentElement.insertBefore(headerLoc, savedBtn);
     buildCurrencyControl(headerLoc, 'header');
+  }
+  if (drawerCurrencySlot) {
+    buildCurrencyControl(drawerCurrencySlot, 'drawer');
   }
 
   // Update any declarative [data-price-aed] elements automatically on currency change
