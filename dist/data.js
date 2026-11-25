@@ -565,7 +565,7 @@ window.SHEBA_ARCHIVE = {
         { label: 'With Ingredients', src: 'assets/products/intense-gold/images/intense-gold-bottle-spices.jpg' },
         { label: 'Editorial Hold', src: 'assets/products/intense-gold/images/intense-gold-editorial-01.jpg' },
         { label: 'Dusk Dunes', src: 'assets/products/intense-gold/images/intense-gold-editorial-02.jpg' },
-        { label: 'Stone Plinth', src: 'assets/products/intense-gold/images/intense-gold-muse-portrait.jpg' },
+        { label: 'Amara Portrait', src: 'assets/products/intense-gold/images/intense-gold-muse-portrait.jpg' },
         { label: 'Outer Presentation', src: 'assets/products/intense-gold/images/intense-gold-box-outer-studio.jpg' },
         { label: 'Open Coffret', src: 'assets/products/intense-gold/images/intense-gold-box-open-scene.jpg' },
       ],
