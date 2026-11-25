@@ -1,0 +1,24 @@
+{
+  "name": "sheba-perfume-project",
+  "version": "1.0.0",
+  "description": "Maison Sheba — Luxury Fragrances Website",
+  "main": "index.js",
+  "scripts": {
+    "dev": "python3 -m http.server 4173 --directory dist",
+    "test": "echo \"No tests specified\" && exit 0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/khantkyawhtetawaken-svg/Sheba_Perfume_Project.git"
+  },
+  "keywords": ["perfume", "luxury", "static-site"],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/khantkyawhtetawaken-svg/Sheba_Perfume_Project/issues"
+  },
+  "homepage": "https://github.com/khantkyawhtetawaken-svg/Sheba_Perfume_Project#readme",
+  "dependencies": {
+    "@vercel/speed-insights": "^2.1.0"
+  }
+}
