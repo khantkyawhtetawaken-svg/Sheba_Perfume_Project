@@ -506,7 +506,7 @@ window.SHEBA_ARCHIVE = {
       muse: {
         name: 'Amara',
         role: 'Sovereign of the Golden Nile',
-        portrait: 'assets/products/intense-gold/images/intense-gold-muse-portrait.jpg',
+        portrait: 'assets/products/intense-gold/images/intense-gold-muse-portrait.jpg?v=2',
         sheet: 'assets/products/intense-gold/images/intense-gold-muse-sheet.jpg',
         quote: 'Intense doesn’t enter quietly. It leaves a trace.',
       },
@@ -565,7 +565,7 @@ window.SHEBA_ARCHIVE = {
         { label: 'With Ingredients', src: 'assets/products/intense-gold/images/intense-gold-bottle-spices.jpg' },
         { label: 'Editorial Hold', src: 'assets/products/intense-gold/images/intense-gold-editorial-01.jpg' },
         { label: 'Dusk Dunes', src: 'assets/products/intense-gold/images/intense-gold-editorial-02.jpg' },
-        { label: 'Amara Portrait', src: 'assets/products/intense-gold/images/intense-gold-muse-portrait.jpg' },
+        { label: 'Amara Portrait', src: 'assets/products/intense-gold/images/intense-gold-muse-portrait.jpg?v=2' },
         { label: 'Outer Presentation', src: 'assets/products/intense-gold/images/intense-gold-box-outer-studio.jpg' },
         { label: 'Open Coffret', src: 'assets/products/intense-gold/images/intense-gold-box-open-scene.jpg' },
       ],
@@ -694,7 +694,7 @@ window.SHEBA_ARCHIVE = {
       muse: {
         name: 'Aleksa',
         role: 'Hostess of the Baroque Salon',
-        portrait: 'assets/products/enigma-peach/images/enigma-peach-muse-portrait.jpg',
+        portrait: 'assets/products/enigma-peach/images/enigma-peach-muse-portrait.jpg?v=2',
         sheet: 'assets/products/enigma-peach/images/enigma-peach-muse-sheet.jpg',
         quote: 'Enigma doesn’t reveal itself all at once. That’s the mystery.',
       },
