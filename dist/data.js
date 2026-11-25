@@ -506,7 +506,7 @@ window.SHEBA_ARCHIVE = {
       muse: {
         name: 'Amara',
         role: 'Sovereign of the Golden Nile',
-        portrait: 'assets/products/intense-gold/images/intense-gold-campaign-03.jpg',
+        portrait: 'assets/products/intense-gold/images/intense-gold-muse-portrait.jpg',
         sheet: 'assets/products/intense-gold/images/intense-gold-muse-sheet.jpg',
         quote: 'Intense doesn’t enter quietly. It leaves a trace.',
       },

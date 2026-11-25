@@ -971,25 +971,26 @@ em,
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 22%;
-  transition: opacity 0.55s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+  object-position: center 20%;
+  transition: opacity 0.4s ease;
 }
 
 .world-card-media .alt-img {
   position: absolute;
   inset: 0;
   opacity: 0;
+  object-fit: contain;
   object-position: center;
-  background: #f5efe4;
+  padding: 14px;
+  background: var(--card-light);
 }
 
 .world-card:hover .world-card-media .primary-img {
-  transform: scale(1.04);
+  opacity: 0;
 }
 
 .world-card:hover .world-card-media .alt-img {
   opacity: 1;
-  transform: scale(1.03);
 }
 
 .card-roman {
@@ -1863,7 +1864,7 @@ em,
 
 .ritual-media {
   position: relative;
-  min-height: 490px;
+  min-height: 500px;
   background: var(--espresso);
   overflow: hidden;
 }
@@ -1873,15 +1874,19 @@ em,
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
+  padding: 20px 20px 56px;
 }
 
 .ritual-media-caption {
   position: absolute;
-  left: 22px;
-  right: 22px;
-  bottom: 18px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 12px 22px;
+  background: rgba(21, 8, 13, 0.92);
+  border-top: 1px solid var(--hairline-gold);
   display: flex;
   justify-content: space-between;
   font-family: var(--sans);
@@ -1890,7 +1895,6 @@ em,
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--gold-soft);
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
 }
 
 .ritual-copy {
@@ -2316,23 +2320,22 @@ em,
   border-bottom: 1px solid var(--hairline-gold);
 }
 
-/* Left Full-Bleed Gallery (Potion Paris locked full-height stage) */
+/* Left Fixed-Size Gallery — 100% visible product (no zoom/crop) + cleanly separated thumbnail navigator */
 .pdp-gallery-col {
   background: var(--parchment);
   color: var(--ink);
   padding: 0;
-  display: grid;
-  grid-template-rows: minmax(0, 1fr) 96px;
-  overflow: hidden;
+  display: flex;
+  flex-direction: column;
   min-height: 0;
 }
 
 .pdp-stage-frame {
   position: relative;
   border: 0;
-  background: var(--espresso);
+  background: var(--card-light);
   width: 100%;
-  height: 100%;
+  flex: 1 1 auto;
   min-height: 540px;
   overflow: hidden;
 }
@@ -2342,8 +2345,9 @@ em,
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center;
+  padding: clamp(18px, 2.5vw, 34px);
   transition: opacity 0.25s ease;
 }
 
@@ -2377,51 +2381,60 @@ em,
 }
 
 .pdp-gallery-controls {
+  flex-shrink: 0;
   margin-top: 0;
-  padding: 14px clamp(16px, 2.4vw, 28px);
+  padding: 16px clamp(16px, 2.4vw, 28px);
   background: var(--parchment);
   border-top: 1px solid var(--hairline-light-strong);
-  display: grid;
-  grid-template-columns: auto 1fr;
+  display: flex;
   align-items: center;
-  gap: 18px;
+  justify-content: space-between;
+  gap: 16px;
+  position: relative;
+  z-index: 3;
 }
 
 .pdp-counter {
   font-family: var(--serif);
-  font-size: 26px;
+  font-size: 24px;
   color: var(--ink);
   white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .pdp-counter span {
   color: var(--ink-muted);
-  font-size: 16px;
+  font-size: 15px;
 }
 
 .pdp-thumbs {
-  display: grid;
-  grid-template-columns: repeat(7, 1fr);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
   gap: 8px;
+  flex: 1;
 }
 
 .pdp-thumb {
+  width: 54px;
+  height: 54px;
+  flex-shrink: 0;
   border: 1px solid var(--hairline-light);
-  padding: 2px;
-  background: var(--card-light);
-  aspect-ratio: 1;
+  padding: 3px;
+  background: #ffffff;
   overflow: hidden;
-  transition: border-color 0.2s;
+  transition: border-color 0.2s, box-shadow 0.2s;
 }
 
 .pdp-thumb[aria-pressed='true'] {
   border: 2px solid var(--ink);
+  box-shadow: 0 2px 8px rgba(27, 8, 16, 0.16);
 }
 
 .pdp-thumb img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 /* Right Deep Burgundy Buy-Box */
@@ -4246,12 +4259,10 @@ em,
   .pdp-hero {
     min-height: 0;
   }
-  .pdp-gallery-col {
-    grid-template-rows: auto auto;
-  }
   .pdp-stage-frame {
+    flex: none;
     min-height: 0;
-    height: clamp(400px, 105vw, 580px);
+    height: clamp(360px, 95vw, 520px);
   }
   .pdp-chronicle-left {
     border-right: 0;
@@ -4336,8 +4347,17 @@ em,
     text-align: center;
     justify-items: center;
   }
+  .pdp-gallery-controls {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
   .pdp-thumbs {
-    grid-template-columns: repeat(4, 1fr);
+    justify-content: flex-start;
+  }
+  .pdp-thumb {
+    width: 48px;
+    height: 48px;
   }
   .pdp-emblem-box {
     grid-template-columns: 1fr;
