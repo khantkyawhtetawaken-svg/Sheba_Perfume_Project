@@ -1,15 +1,14 @@
-# Exclude raw high-res source PNG/JPEG folders (the site uses dist/assets/web/ instead)
-dist/assets/01 - Intrigue Pink/**/*.png
-dist/assets/01 - Intrigue Pink/**/*.jpeg
-dist/assets/02 - Dynasty Green/**/*.png
-dist/assets/03 - Intense Gold/**/*.png
-dist/assets/04 - Enigma Brown/**/*.png
+# Secrets & environment files (never commit Shopify or CRM API keys)
+.env
+.env.*
+!.env.example
 
-# Keep the campaign .mp4 promo videos (11–22 MB each, well within GitHub limits)
-!dist/assets/**/*.mp4
+# Exclude raw high-res source folders (live web assets live in dist/assets/brand/ and dist/assets/products/)
+dist/assets/01 - Intrigue Pink/
+dist/assets/02 - Dynasty Green/
+dist/assets/03 - Intense Gold/
+dist/assets/04 - Enigma Brown/
 
-# Optional: exclude legacy binary/archive file
+# Exclude legacy/stray local directories
 sheba-site/
-
-# Stray nested clone of the GitHub repo
 sheba-project/

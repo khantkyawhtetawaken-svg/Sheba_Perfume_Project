@@ -335,13 +335,21 @@
     notifyDialog.showModal();
   };
 
-  notifyDialog.querySelector('#notify-form').addEventListener('submit', (e) => {
+  notifyDialog.querySelector('#notify-form').addEventListener('submit', async (e) => {
     e.preventDefault();
+    const form = e.currentTarget;
+    const statusEl = notifyDialog.querySelector('#notify-status');
     const email = notifyDialog.querySelector('#notify-email').value.trim();
     const name = notifyFragrance ? notifyFragrance.name : 'Sheba';
-    notifyDialog.querySelector('#notify-status').textContent =
-      `You’re on the priority waitlist for ${name} (${email}).`;
-    e.currentTarget.reset();
+    const result = archive
+      ? await archive.submitLead({ type: 'waitlist', email, fragrance: notifyFragrance })
+      : { ok: true };
+    if (!result.ok) {
+      statusEl.textContent = result.message;
+      return;
+    }
+    statusEl.textContent = `You’re on the priority waitlist for ${name} (${email}).`;
+    form.reset();
   });
   notifyDialog.querySelector('.dialog-close').addEventListener('click', () => notifyDialog.close());
   notifyDialog.addEventListener('click', (e) => {
@@ -483,11 +491,20 @@
 
     buildCurrencyControl(footer.querySelector('#footer-currency-slot'), 'footer');
 
-    footer.querySelector('.footer-signup').addEventListener('submit', (event) => {
+    footer.querySelector('.footer-signup').addEventListener('submit', async (event) => {
       event.preventDefault();
-      footer.querySelector('.footer-signup-status').textContent =
-        'Thank you for subscribing to Maison Sheba.';
-      event.currentTarget.reset();
+      const form = event.currentTarget;
+      const statusEl = footer.querySelector('.footer-signup-status');
+      const email = footer.querySelector('#footer-email').value.trim();
+      const result = archive
+        ? await archive.submitLead({ type: 'newsletter', email })
+        : { ok: true };
+      if (!result.ok) {
+        statusEl.textContent = result.message;
+        return;
+      }
+      statusEl.textContent = 'Thank you for subscribing to Maison Sheba.';
+      form.reset();
     });
 
     // Tuck floating controls out of the way when the footer enters view

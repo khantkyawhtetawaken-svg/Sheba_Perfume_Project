@@ -1,5 +1,18 @@
 window.SHEBA_ARCHIVE = {
   brandMotto: 'Where Every Fragrance Holds a Secret.',
+  assetBaseUrl: '', // Set to Shopify CDN or custom CDN origin in the future
+  integrations: {
+    shopify: {
+      enabled: false,
+      storeDomain: '', // e.g. 'maison-sheba.myshopify.com'
+      storefrontApiVersion: '2025-01',
+    },
+    crm: {
+      enabled: false,
+      provider: 'none', // e.g. 'klaviyo', 'hubspot', or 'custom'
+      endpoint: '', // Always route via a server-side Vercel Function (/api/leads), never expose API keys here
+    },
+  },
   baseCurrency: 'AED',
   basePriceAED: 489,
   currencies: [
@@ -37,14 +50,29 @@ window.SHEBA_ARCHIVE = {
     { code: 'ZAR', country: 'South Africa', flag: 'za', symbol: 'R ', rate: 4.95 },
   ],
   banners: {
-    heroWide: 'assets/web/banners/hero-wide.jpg',
-    shelfWide: 'assets/web/banners/shelf-wide.jpg',
-    heroPortrait: 'assets/web/banners/hero-portrait.jpg',
-    heroPortraitAlt: 'assets/web/banners/hero-portrait-alt.jpg',
+    heroWide: 'assets/brand/banners/sheba-hero-wide.jpg',
+    shelfWide: 'assets/brand/banners/sheba-shelf-wide.jpg',
+    heroPortrait: 'assets/brand/banners/sheba-hero-portrait.jpg',
+    heroPortraitAlt: 'assets/brand/banners/sheba-hero-portrait-alt.jpg',
   },
   fragrances: [
     {
       slug: 'intrigue-pink',
+      handle: 'intrigue-pink',
+      sku: 'SHB-EDP-100-INT',
+      collection: 'signature-collection',
+      volumeMl: 100,
+      commerce: {
+        provider: 'shopify',
+        productId: null,
+        variantId: null,
+        availableForSale: false,
+        inventoryPolicy: 'waitlist',
+      },
+      crm: {
+        listTag: 'waitlist-intrigue-pink',
+        segment: 'signature-collection',
+      },
       aliases: ['intrigue', 'garnet-veil'],
       key: 'intrigue',
       roman: 'I',
@@ -108,22 +136,22 @@ window.SHEBA_ARCHIVE = {
       muse: {
         name: 'Soraya',
         role: 'The Unforgettable Enchantress',
-        portrait: 'assets/web/intrigue/muse-portrait.jpg',
-        sheet: 'assets/intrigue-character.jpg',
+        portrait: 'assets/products/intrigue-pink/images/intrigue-pink-muse-portrait.jpg',
+        sheet: 'assets/products/intrigue-pink/images/intrigue-pink-muse-sheet.jpg',
         quote: 'She does not seek admiration. She inspires curiosity.',
       },
       symbol: {
         name: 'The Forbidden Portrait',
-        image: 'assets/web/intrigue/symbol.png',
-        scene: 'assets/web/intrigue/symbol-scene.jpg',
+        image: 'assets/products/intrigue-pink/images/intrigue-pink-symbol.png',
+        scene: 'assets/products/intrigue-pink/images/intrigue-pink-symbol-scene.jpg',
         story:
           'A gold-embroidered portrait of a mysterious princess on royal silk—partially concealed so the viewer imagines her beauty rather than seeing everything.',
       },
       totem: {
         name: 'The Hummingbird',
-        sprite: 'assets/web/intrigue/creature-sprite.png',
-        scene: 'assets/web/intrigue/creature-scene.jpg',
-        alt: 'assets/web/intrigue/creature-alt.png',
+        sprite: 'assets/products/intrigue-pink/images/intrigue-pink-totem-sprite.png',
+        scene: 'assets/products/intrigue-pink/images/intrigue-pink-totem-scene.jpg',
+        alt: 'assets/products/intrigue-pink/images/intrigue-pink-totem-alt.png',
         story: 'A flash of iridescent crimson through palace lattice windows—fleeting, luminous, impossible to forget.',
       },
       acts: [
@@ -134,7 +162,7 @@ window.SHEBA_ARCHIVE = {
           notes: 'Pineapple Brûlée',
           detail:
             'Golden. Caramelised. Irresistible. The moment the prince first discovers the princess’s portrait—a sudden fascination before a single word is spoken.',
-          image: 'assets/web/intrigue/note-1.png',
+          image: 'assets/products/intrigue-pink/images/intrigue-pink-note-01.png',
           imageAlt: 'Golden brûlée pineapple resting on rose silk',
         },
         {
@@ -144,7 +172,7 @@ window.SHEBA_ARCHIVE = {
           notes: 'Turmeric · Cinnamon · Black Pepper',
           detail:
             'Warm. Mysterious. Unexpected. The journey across distant kingdoms, following the mystery of a woman who cannot be forgotten.',
-          image: 'assets/web/intrigue/note-2.png',
+          image: 'assets/products/intrigue-pink/images/intrigue-pink-note-02.png',
           imageAlt: 'Turmeric, cinnamon, and black pepper arranged on plum silk',
         },
         {
@@ -154,25 +182,25 @@ window.SHEBA_ARCHIVE = {
           notes: 'Vanilla · Cashmere · Sandalwood',
           detail:
             'Soft. Sensual. Lingering. The warmth of a presence that stays in the imagination, even after the moment has passed.',
-          image: 'assets/web/intrigue/note-3.png',
+          image: 'assets/products/intrigue-pink/images/intrigue-pink-note-03.png',
           imageAlt: 'Golden amber resin and sandalwood',
         },
       ],
       environments: [
-        { title: 'Master Palace Hall', src: 'assets/web/intrigue/env-0.jpg' },
-        { title: 'The Forbidden Portrait Wall', src: 'assets/web/intrigue/env-1.jpg' },
-        { title: 'The Royal Window', src: 'assets/web/intrigue/env-2.jpg' },
-        { title: 'The Archive Corridor', src: 'assets/web/intrigue/env-3.jpg' },
-        { title: 'The Royal Entrance', src: 'assets/web/intrigue/env-4.jpg' },
+        { title: 'Master Palace Hall', src: 'assets/products/intrigue-pink/images/intrigue-pink-env-00.jpg' },
+        { title: 'The Forbidden Portrait Wall', src: 'assets/products/intrigue-pink/images/intrigue-pink-env-01.jpg' },
+        { title: 'The Royal Window', src: 'assets/products/intrigue-pink/images/intrigue-pink-env-02.jpg' },
+        { title: 'The Archive Corridor', src: 'assets/products/intrigue-pink/images/intrigue-pink-env-03.jpg' },
+        { title: 'The Royal Entrance', src: 'assets/products/intrigue-pink/images/intrigue-pink-env-04.jpg' },
       ],
       gallery: [
-        { label: 'Crystal Flacon', src: 'assets/web/intrigue/bottle-hero.jpg' },
-        { label: 'With Ingredients', src: 'assets/web/intrigue/bottle-spices.jpg' },
-        { label: 'Reflection', src: 'assets/web/intrigue/bottle-reflection.jpg' },
-        { label: 'Desert Sunset', src: 'assets/web/intrigue/photo-1.jpg' },
-        { label: 'Rose Plinth', src: 'assets/web/intrigue/photo-2.jpg' },
-        { label: 'Outer Presentation', src: 'assets/web/intrigue/box-outer-studio.jpg' },
-        { label: 'Open Coffret', src: 'assets/web/intrigue/box-open-scene.jpg' },
+        { label: 'Crystal Flacon', src: 'assets/products/intrigue-pink/images/intrigue-pink-bottle-hero.jpg' },
+        { label: 'With Ingredients', src: 'assets/products/intrigue-pink/images/intrigue-pink-bottle-spices.jpg' },
+        { label: 'Reflection', src: 'assets/products/intrigue-pink/images/intrigue-pink-bottle-reflection.jpg' },
+        { label: 'Desert Sunset', src: 'assets/products/intrigue-pink/images/intrigue-pink-editorial-01.jpg' },
+        { label: 'Rose Plinth', src: 'assets/products/intrigue-pink/images/intrigue-pink-editorial-02.jpg' },
+        { label: 'Outer Presentation', src: 'assets/products/intrigue-pink/images/intrigue-pink-box-outer-studio.jpg' },
+        { label: 'Open Coffret', src: 'assets/products/intrigue-pink/images/intrigue-pink-box-open-scene.jpg' },
       ],
       unboxing: [
         {
@@ -180,64 +208,79 @@ window.SHEBA_ARCHIVE = {
           short: 'Outer Box',
           title: 'The anticipation.',
           desc: 'Embossed royal-plum leather-grain carton stamped in gold foil with the monogram of Maison Sheba.',
-          src: 'assets/web/intrigue/box-outer-scene.jpg',
+          src: 'assets/products/intrigue-pink/images/intrigue-pink-box-outer-scene.jpg',
         },
         {
           step: '02',
           short: 'Inner Sleeve',
           title: 'The veil lifts.',
           desc: 'Slip away the outer sleeve to reveal the sculpted inner sanctuary cradling the crystal flacon.',
-          src: 'assets/web/intrigue/box-inner-scene.jpg',
+          src: 'assets/products/intrigue-pink/images/intrigue-pink-box-inner-scene.jpg',
         },
         {
           step: '03',
           short: 'Open Coffret',
           title: 'The unveiling.',
           desc: 'Framed in tonal velvet above a brushed gold plinth, Intrigue Pink rests like a palace archive treasure.',
-          src: 'assets/web/intrigue/box-open-scene.jpg',
+          src: 'assets/products/intrigue-pink/images/intrigue-pink-box-open-scene.jpg',
         },
         {
           step: '04',
           short: 'The Flacon',
           title: 'Rose-pink crystal.',
           desc: 'Fluted architectural glass crowned with a faceted sphere cap and gold collar engraved SHEBA.',
-          src: 'assets/web/intrigue/bottle-hero.jpg',
+          src: 'assets/products/intrigue-pink/images/intrigue-pink-bottle-hero.jpg',
         },
         {
           step: '05',
           short: 'The Light',
           title: 'Sculptural symmetry.',
           desc: 'Every vertical rib catches the light from gilded base to crystal crown.',
-          src: 'assets/web/intrigue/bottle-reflection.jpg',
+          src: 'assets/products/intrigue-pink/images/intrigue-pink-bottle-reflection.jpg',
         },
         {
           step: '06',
           short: 'The Accord',
           title: 'The composition revealed.',
           desc: 'Caramelised pineapple brûlée, warm spices, vanilla bean and dark resinous woods.',
-          src: 'assets/web/intrigue/bottle-spices.jpg',
+          src: 'assets/products/intrigue-pink/images/intrigue-pink-bottle-spices.jpg',
         },
       ],
       visuals: [
-        { title: 'Soraya in the Gilded Palace Library', src: 'assets/web/intrigue/vis-1.jpg' },
-        { title: 'Palace of Scent', src: 'assets/web/intrigue/vis-2.jpg' },
-        { title: 'Golden Arabian Vanity', src: 'assets/web/intrigue/vis-3.jpg' },
-        { title: 'Inside the Palace Boudoir', src: 'assets/web/intrigue/vis-4.jpg' },
-        { title: 'Palace of Gold', src: 'assets/web/intrigue/vis-5.jpg' },
-        { title: 'Opulent Boudoir Still Life', src: 'assets/web/intrigue/vis-6.jpg' },
-        { title: 'Intrigue at Golden Hour', src: 'assets/web/intrigue/vis-7.jpg' },
-        { title: 'Golden Hour Palace Reverie', src: 'assets/web/intrigue/vis-8.jpg' },
+        { title: 'Soraya in the Gilded Palace Library', src: 'assets/products/intrigue-pink/images/intrigue-pink-campaign-01.jpg' },
+        { title: 'Palace of Scent', src: 'assets/products/intrigue-pink/images/intrigue-pink-campaign-02.jpg' },
+        { title: 'Golden Arabian Vanity', src: 'assets/products/intrigue-pink/images/intrigue-pink-campaign-03.jpg' },
+        { title: 'Inside the Palace Boudoir', src: 'assets/products/intrigue-pink/images/intrigue-pink-campaign-04.jpg' },
+        { title: 'Palace of Gold', src: 'assets/products/intrigue-pink/images/intrigue-pink-campaign-05.jpg' },
+        { title: 'Opulent Boudoir Still Life', src: 'assets/products/intrigue-pink/images/intrigue-pink-campaign-06.jpg' },
+        { title: 'Intrigue at Golden Hour', src: 'assets/products/intrigue-pink/images/intrigue-pink-campaign-07.jpg' },
+        { title: 'Golden Hour Palace Reverie', src: 'assets/products/intrigue-pink/images/intrigue-pink-campaign-08.jpg' },
       ],
       films: [
         {
           title: 'Chapter I — Intrigue Campaign Film',
-          src: 'assets/01 - Intrigue Pink/18 - promos/01-Intrigue.mp4',
-          poster: 'assets/web/intrigue/vis-1.jpg',
+          src: 'assets/products/intrigue-pink/media/intrigue-pink-film-01.mp4',
+          poster: 'assets/products/intrigue-pink/images/intrigue-pink-campaign-01.jpg',
         },
       ],
     },
     {
       slug: 'dynasty-green',
+      handle: 'dynasty-green',
+      sku: 'SHB-EDP-100-DYN',
+      collection: 'signature-collection',
+      volumeMl: 100,
+      commerce: {
+        provider: 'shopify',
+        productId: null,
+        variantId: null,
+        availableForSale: false,
+        inventoryPolicy: 'waitlist',
+      },
+      crm: {
+        listTag: 'waitlist-dynasty-green',
+        segment: 'signature-collection',
+      },
       aliases: ['dynasty', 'moonlit-reverie'],
       key: 'dynasty',
       roman: 'II',
@@ -279,22 +322,22 @@ window.SHEBA_ARCHIVE = {
       muse: {
         name: 'Sheba',
         role: 'Sovereign of the Golden Garden',
-        portrait: 'assets/web/dynasty/muse-portrait.jpg',
-        sheet: 'assets/dynasty-character.jpg',
+        portrait: 'assets/products/dynasty-green/images/dynasty-green-muse-portrait.jpg',
+        sheet: 'assets/products/dynasty-green/images/dynasty-green-muse-sheet.jpg',
         quote: 'Some inherit a name. Others create one.',
       },
       symbol: {
         name: 'The Golden Key',
-        image: 'assets/web/dynasty/symbol.png',
-        scene: 'assets/web/dynasty/symbol-scene.jpg',
+        image: 'assets/products/dynasty-green/images/dynasty-green-symbol.png',
+        scene: 'assets/products/dynasty-green/images/dynasty-green-symbol-scene.jpg',
         story:
           'A golden key opens the gates to a palace garden of marble fountains, shaded walkways and emerald crystal.',
       },
       totem: {
         name: 'Fireflies & Butterfly',
-        sprite: 'assets/web/dynasty/creature-sprite.png',
-        scene: 'assets/web/dynasty/creature-scene.jpg',
-        alt: 'assets/web/dynasty/creature-alt.jpg',
+        sprite: 'assets/products/dynasty-green/images/dynasty-green-totem-sprite.png',
+        scene: 'assets/products/dynasty-green/images/dynasty-green-totem-scene.jpg',
+        alt: 'assets/products/dynasty-green/images/dynasty-green-totem-alt.jpg',
         story: 'Golden fireflies over dusk water and emerald-winged butterflies drifting through citrus groves.',
       },
       acts: [
@@ -304,7 +347,7 @@ window.SHEBA_ARCHIVE = {
           phase: 'Opening',
           notes: 'Bergamot · Lemon',
           detail: 'Bright, crisp and effortlessly fresh — sunlit citrus opening with polished clarity.',
-          image: 'assets/web/dynasty/note-1.png',
+          image: 'assets/products/dynasty-green/images/dynasty-green-note-01.png',
           imageAlt: 'Moonlit bergamot and lemon resting on veined marble',
         },
         {
@@ -313,7 +356,7 @@ window.SHEBA_ARCHIVE = {
           phase: 'Heart',
           notes: 'Aquatic Notes · Lily',
           detail: 'Clean, luminous and refined — cool courtyard fountains meeting soft ivory lily.',
-          image: 'assets/web/dynasty/note-2.png',
+          image: 'assets/products/dynasty-green/images/dynasty-green-note-02.png',
           imageAlt: 'Soft silk ribbons, botanical woods and creamy accords',
         },
         {
@@ -322,25 +365,25 @@ window.SHEBA_ARCHIVE = {
           phase: 'Drydown',
           notes: 'White Musk',
           detail: 'Soft, sensual and close to the skin — a quiet, unmistakable elegance that lasts.',
-          image: 'assets/web/dynasty/note-3.png',
+          image: 'assets/products/dynasty-green/images/dynasty-green-note-03.png',
           imageAlt: 'Antique bronze incense bowl with delicate curling mist',
         },
       ],
       environments: [
-        { title: 'Master Garden Pavilion', src: 'assets/web/dynasty/env-0.jpg' },
-        { title: 'Royal Garden Entrance', src: 'assets/web/dynasty/env-1.jpg' },
-        { title: 'Fountain Courtyard', src: 'assets/web/dynasty/env-2.jpg' },
-        { title: 'Flowering Garden Walkway', src: 'assets/web/dynasty/env-3.jpg' },
-        { title: 'Gates Toward the Horizon', src: 'assets/web/dynasty/env-4.jpg' },
+        { title: 'Master Garden Pavilion', src: 'assets/products/dynasty-green/images/dynasty-green-env-00.jpg' },
+        { title: 'Royal Garden Entrance', src: 'assets/products/dynasty-green/images/dynasty-green-env-01.jpg' },
+        { title: 'Fountain Courtyard', src: 'assets/products/dynasty-green/images/dynasty-green-env-02.jpg' },
+        { title: 'Flowering Garden Walkway', src: 'assets/products/dynasty-green/images/dynasty-green-env-03.jpg' },
+        { title: 'Gates Toward the Horizon', src: 'assets/products/dynasty-green/images/dynasty-green-env-04.jpg' },
       ],
       gallery: [
-        { label: 'Crystal Flacon', src: 'assets/web/dynasty/bottle-hero.jpg' },
-        { label: 'With Ingredients', src: 'assets/web/dynasty/bottle-spices.jpg' },
-        { label: 'Reflection', src: 'assets/web/dynasty/bottle-reflection.jpg' },
-        { label: 'Atmospheric Light', src: 'assets/web/dynasty/photo-1.jpg' },
-        { label: 'Outer Presentation', src: 'assets/web/dynasty/box-outer-studio.jpg' },
-        { label: 'Inner Sleeve', src: 'assets/web/dynasty/box-inner-studio.jpg' },
-        { label: 'Open Coffret', src: 'assets/web/dynasty/box-open-scene.jpg' },
+        { label: 'Crystal Flacon', src: 'assets/products/dynasty-green/images/dynasty-green-bottle-hero.jpg' },
+        { label: 'With Ingredients', src: 'assets/products/dynasty-green/images/dynasty-green-bottle-spices.jpg' },
+        { label: 'Reflection', src: 'assets/products/dynasty-green/images/dynasty-green-bottle-reflection.jpg' },
+        { label: 'Atmospheric Light', src: 'assets/products/dynasty-green/images/dynasty-green-editorial-01.jpg' },
+        { label: 'Outer Presentation', src: 'assets/products/dynasty-green/images/dynasty-green-box-outer-studio.jpg' },
+        { label: 'Inner Sleeve', src: 'assets/products/dynasty-green/images/dynasty-green-box-inner-studio.jpg' },
+        { label: 'Open Coffret', src: 'assets/products/dynasty-green/images/dynasty-green-box-open-scene.jpg' },
       ],
       unboxing: [
         {
@@ -348,64 +391,79 @@ window.SHEBA_ARCHIVE = {
           short: 'Outer Box',
           title: 'The anticipation.',
           desc: 'Olive-emerald embossed presentation box accented with fine gold foil lettering.',
-          src: 'assets/web/dynasty/box-outer-scene.jpg',
+          src: 'assets/products/dynasty-green/images/dynasty-green-box-outer-scene.jpg',
         },
         {
           step: '02',
           short: 'Inner Sleeve',
           title: 'The veil lifts.',
           desc: 'A tailored inner case reveals the architectural silhouette of Dynasty Green.',
-          src: 'assets/web/dynasty/box-inner-scene.jpg',
+          src: 'assets/products/dynasty-green/images/dynasty-green-box-inner-scene.jpg',
         },
         {
           step: '03',
           short: 'Open Coffret',
           title: 'The unveiling.',
           desc: 'Set into deep botanical velvet atop a solid gold base, framed for display.',
-          src: 'assets/web/dynasty/box-open-scene.jpg',
+          src: 'assets/products/dynasty-green/images/dynasty-green-box-open-scene.jpg',
         },
         {
           step: '04',
           short: 'The Flacon',
           title: 'Peridot-green crystal.',
           desc: 'Sculpted fluted crystal reflecting sunlit greenery through every facet.',
-          src: 'assets/web/dynasty/bottle-hero.jpg',
+          src: 'assets/products/dynasty-green/images/dynasty-green-bottle-hero.jpg',
         },
         {
           step: '05',
           short: 'The Light',
           title: 'Crisp clarity.',
           desc: 'Luminous reflections echoing sunlit marble courtyards and clear fountain water.',
-          src: 'assets/web/dynasty/bottle-reflection.jpg',
+          src: 'assets/products/dynasty-green/images/dynasty-green-bottle-reflection.jpg',
         },
         {
           step: '06',
           short: 'The Accord',
           title: 'The composition revealed.',
           desc: 'Bright citrus zest, aquatic freshness, lily petals and skin-soft white musk.',
-          src: 'assets/web/dynasty/bottle-spices.jpg',
+          src: 'assets/products/dynasty-green/images/dynasty-green-bottle-spices.jpg',
         },
       ],
       visuals: [
-        { title: 'Dynasty in the Golden Garden', src: 'assets/web/dynasty/vis-1.jpg' },
-        { title: 'In the Emerald Palace', src: 'assets/web/dynasty/vis-2.jpg' },
-        { title: 'Golden Midnight Garden', src: 'assets/web/dynasty/vis-3.jpg' },
-        { title: 'Moonlit Perfume Portrait', src: 'assets/web/dynasty/vis-4.jpg' },
-        { title: 'Dynasty at Golden Hour', src: 'assets/web/dynasty/vis-5.jpg' },
-        { title: 'Golden Palace Still Life', src: 'assets/web/dynasty/vis-6.jpg' },
-        { title: 'Perfume & Jeweled Key', src: 'assets/web/dynasty/vis-7.jpg' },
-        { title: 'Palace Garden Fountain', src: 'assets/web/dynasty/vis-8.jpg' },
+        { title: 'Dynasty in the Golden Garden', src: 'assets/products/dynasty-green/images/dynasty-green-campaign-01.jpg' },
+        { title: 'In the Emerald Palace', src: 'assets/products/dynasty-green/images/dynasty-green-campaign-02.jpg' },
+        { title: 'Golden Midnight Garden', src: 'assets/products/dynasty-green/images/dynasty-green-campaign-03.jpg' },
+        { title: 'Moonlit Perfume Portrait', src: 'assets/products/dynasty-green/images/dynasty-green-campaign-04.jpg' },
+        { title: 'Dynasty at Golden Hour', src: 'assets/products/dynasty-green/images/dynasty-green-campaign-05.jpg' },
+        { title: 'Golden Palace Still Life', src: 'assets/products/dynasty-green/images/dynasty-green-campaign-06.jpg' },
+        { title: 'Perfume & Jeweled Key', src: 'assets/products/dynasty-green/images/dynasty-green-campaign-07.jpg' },
+        { title: 'Palace Garden Fountain', src: 'assets/products/dynasty-green/images/dynasty-green-campaign-08.jpg' },
       ],
       films: [
         {
           title: 'Chapter II — Dynasty Campaign Film',
-          src: 'assets/02 - Dynasty Green/18 - promos/02-Dynasty.mp4',
-          poster: 'assets/web/dynasty/vis-1.jpg',
+          src: 'assets/products/dynasty-green/media/dynasty-green-film-01.mp4',
+          poster: 'assets/products/dynasty-green/images/dynasty-green-campaign-01.jpg',
         },
       ],
     },
     {
       slug: 'intense-gold',
+      handle: 'intense-gold',
+      sku: 'SHB-EDP-100-INS',
+      collection: 'signature-collection',
+      volumeMl: 100,
+      commerce: {
+        provider: 'shopify',
+        productId: null,
+        variantId: null,
+        availableForSale: false,
+        inventoryPolicy: 'waitlist',
+      },
+      crm: {
+        listTag: 'waitlist-intense-gold',
+        segment: 'signature-collection',
+      },
       aliases: ['intense', 'ivory-mirage'],
       key: 'intense',
       roman: 'III',
@@ -448,22 +506,22 @@ window.SHEBA_ARCHIVE = {
       muse: {
         name: 'Amara',
         role: 'Sovereign of the Golden Nile',
-        portrait: 'assets/web/intense/vis-3.jpg',
-        sheet: 'assets/intense-character.jpg',
+        portrait: 'assets/products/intense-gold/images/intense-gold-campaign-03.jpg',
+        sheet: 'assets/products/intense-gold/images/intense-gold-muse-sheet.jpg',
         quote: 'Intense doesn’t enter quietly. It leaves a trace.',
       },
       symbol: {
         name: 'The Scarab',
-        image: 'assets/web/intense/symbol.png',
-        scene: 'assets/web/intense/symbol-scene.jpg',
+        image: 'assets/products/intense-gold/images/intense-gold-symbol.png',
+        scene: 'assets/products/intense-gold/images/intense-gold-symbol-scene.jpg',
         story:
           'The scarab accompanies a royal arrival on the Nile, where the evening light turns the river and colonnades to molten gold.',
       },
       totem: {
         name: 'The Ciconia Bird',
-        sprite: 'assets/web/intense/creature-sprite.png',
-        scene: 'assets/web/intense/creature-scene.jpg',
-        alt: 'assets/web/intense/creature-alt.png',
+        sprite: 'assets/products/intense-gold/images/intense-gold-totem-sprite.png',
+        scene: 'assets/products/intense-gold/images/intense-gold-totem-scene.jpg',
+        alt: 'assets/products/intense-gold/images/intense-gold-totem-alt.png',
         story: 'Graceful silhouettes gliding across gilded water as ceremonial braziers awaken along the landing.',
       },
       acts: [
@@ -473,7 +531,7 @@ window.SHEBA_ARCHIVE = {
           phase: 'Opening',
           notes: 'Oud · Amber · Sandalwood · Vanilla',
           detail: 'Bold and captivating. An opening that immediately draws attention.',
-          image: 'assets/web/intense/note-1.png',
+          image: 'assets/products/intense-gold/images/intense-gold-note-01.png',
           imageAlt: 'Dark oud wood with rising incense smoke and obsidian amber crystal',
         },
         {
@@ -482,7 +540,7 @@ window.SHEBA_ARCHIVE = {
           phase: 'Evolution',
           notes: 'Rich & Evolving Character',
           detail: 'Rich and evolving. A deeper, warmer character that reveals itself slowly on the skin.',
-          image: 'assets/web/intense/note-2.png',
+          image: 'assets/products/intense-gold/images/intense-gold-note-02.png',
           imageAlt: 'Moonlit white lilies beside carved marble',
         },
         {
@@ -491,25 +549,25 @@ window.SHEBA_ARCHIVE = {
           phase: 'Drydown',
           notes: 'Warm Woods · Velvet Vanilla',
           detail: 'Warm and lingering. The part they remember after you’ve gone.',
-          image: 'assets/web/intense/note-3.png',
+          image: 'assets/products/intense-gold/images/intense-gold-note-03.png',
           imageAlt: 'Vanilla pods and sandalwood resting on plum silk',
         },
       ],
       environments: [
-        { title: 'The Royal Nile Arrival', src: 'assets/web/intense/env-0.jpg' },
-        { title: 'River Approach', src: 'assets/web/intense/env-1.jpg' },
-        { title: 'The Royal Landing', src: 'assets/web/intense/env-2.jpg' },
-        { title: 'The Ceremonial Deck', src: 'assets/web/intense/env-3.jpg' },
-        { title: 'Canopied Arrival Pavilion', src: 'assets/web/intense/env-4.jpg' },
+        { title: 'The Royal Nile Arrival', src: 'assets/products/intense-gold/images/intense-gold-env-00.jpg' },
+        { title: 'River Approach', src: 'assets/products/intense-gold/images/intense-gold-env-01.jpg' },
+        { title: 'The Royal Landing', src: 'assets/products/intense-gold/images/intense-gold-env-02.jpg' },
+        { title: 'The Ceremonial Deck', src: 'assets/products/intense-gold/images/intense-gold-env-03.jpg' },
+        { title: 'Canopied Arrival Pavilion', src: 'assets/products/intense-gold/images/intense-gold-env-04.jpg' },
       ],
       gallery: [
-        { label: 'Crystal Flacon', src: 'assets/web/intense/bottle-hero.jpg' },
-        { label: 'With Ingredients', src: 'assets/web/intense/bottle-spices.jpg' },
-        { label: 'Editorial Hold', src: 'assets/web/intense/photo-1.jpg' },
-        { label: 'Dusk Dunes', src: 'assets/web/intense/photo-2.jpg' },
-        { label: 'Stone Plinth', src: 'assets/web/intense/muse-portrait.jpg' },
-        { label: 'Outer Presentation', src: 'assets/web/intense/box-outer-studio.jpg' },
-        { label: 'Open Coffret', src: 'assets/web/intense/box-open-scene.jpg' },
+        { label: 'Crystal Flacon', src: 'assets/products/intense-gold/images/intense-gold-bottle-hero.jpg' },
+        { label: 'With Ingredients', src: 'assets/products/intense-gold/images/intense-gold-bottle-spices.jpg' },
+        { label: 'Editorial Hold', src: 'assets/products/intense-gold/images/intense-gold-editorial-01.jpg' },
+        { label: 'Dusk Dunes', src: 'assets/products/intense-gold/images/intense-gold-editorial-02.jpg' },
+        { label: 'Stone Plinth', src: 'assets/products/intense-gold/images/intense-gold-muse-portrait.jpg' },
+        { label: 'Outer Presentation', src: 'assets/products/intense-gold/images/intense-gold-box-outer-studio.jpg' },
+        { label: 'Open Coffret', src: 'assets/products/intense-gold/images/intense-gold-box-open-scene.jpg' },
       ],
       unboxing: [
         {
@@ -517,69 +575,84 @@ window.SHEBA_ARCHIVE = {
           short: 'Outer Box',
           title: 'The anticipation.',
           desc: 'Deep royal-plum textured coffret embossed with the interlocking Sheba monogram.',
-          src: 'assets/web/intense/box-outer-scene.jpg',
+          src: 'assets/products/intense-gold/images/intense-gold-box-outer-scene.jpg',
         },
         {
           step: '02',
           short: 'Inner Sleeve',
           title: 'The veil lifts.',
           desc: 'Candlelight catches the gold base as the inner chamber slides free.',
-          src: 'assets/web/intense/box-inner-scene.jpg',
+          src: 'assets/products/intense-gold/images/intense-gold-box-inner-scene.jpg',
         },
         {
           step: '03',
           short: 'Open Coffret',
           title: 'The unveiling.',
           desc: 'Nestled in velvet amid brass lanterns, Intense Gold glows like amber in dusk light.',
-          src: 'assets/web/intense/box-open-scene.jpg',
+          src: 'assets/products/intense-gold/images/intense-gold-box-open-scene.jpg',
         },
         {
           step: '04',
           short: 'The Flacon',
           title: 'Amber-gold crystal.',
           desc: 'Warm golden juice refracted through sculptural fluted glass and faceted stopper.',
-          src: 'assets/web/intense/bottle-hero.jpg',
+          src: 'assets/products/intense-gold/images/intense-gold-bottle-hero.jpg',
         },
         {
           step: '05',
           short: 'The Light',
           title: 'Radiant poise.',
           desc: 'A heavy architectural presence designed to catch sunset reflections.',
-          src: 'assets/web/intense/bottle-reflection.jpg',
+          src: 'assets/products/intense-gold/images/intense-gold-bottle-reflection.jpg',
         },
         {
           step: '06',
           short: 'The Accord',
           title: 'The composition revealed.',
           desc: 'Precious oud, molten amber, creamy sandalwood and dark vanilla.',
-          src: 'assets/web/intense/bottle-spices.jpg',
+          src: 'assets/products/intense-gold/images/intense-gold-bottle-spices.jpg',
         },
       ],
       visuals: [
-        { title: 'Intense by the Nile at Sunset', src: 'assets/web/intense/vis-1.jpg' },
-        { title: 'Golden Scarab Vanity', src: 'assets/web/intense/vis-2.jpg' },
-        { title: 'Amara Vanity Portrait', src: 'assets/web/intense/vis-3.jpg' },
-        { title: 'Golden Palace Bath', src: 'assets/web/intense/vis-4.jpg' },
-        { title: 'Golden Nile Reverie', src: 'assets/web/intense/vis-5.jpg' },
-        { title: 'Gilded Palace at Sunset', src: 'assets/web/intense/vis-6.jpg' },
-        { title: 'Egyptian Sunset Luxury', src: 'assets/web/intense/vis-7.jpg' },
-        { title: 'Golden Nile Sunset Barge', src: 'assets/web/intense/vis-8.jpg' },
+        { title: 'Intense by the Nile at Sunset', src: 'assets/products/intense-gold/images/intense-gold-campaign-01.jpg' },
+        { title: 'Golden Scarab Vanity', src: 'assets/products/intense-gold/images/intense-gold-campaign-02.jpg' },
+        { title: 'Amara Vanity Portrait', src: 'assets/products/intense-gold/images/intense-gold-campaign-03.jpg' },
+        { title: 'Golden Palace Bath', src: 'assets/products/intense-gold/images/intense-gold-campaign-04.jpg' },
+        { title: 'Golden Nile Reverie', src: 'assets/products/intense-gold/images/intense-gold-campaign-05.jpg' },
+        { title: 'Gilded Palace at Sunset', src: 'assets/products/intense-gold/images/intense-gold-campaign-06.jpg' },
+        { title: 'Egyptian Sunset Luxury', src: 'assets/products/intense-gold/images/intense-gold-campaign-07.jpg' },
+        { title: 'Golden Nile Sunset Barge', src: 'assets/products/intense-gold/images/intense-gold-campaign-08.jpg' },
       ],
       films: [
         {
           title: 'Chapter III — Intense Film I',
-          src: 'assets/03 - Intense Gold/20 - products/03 - promo/01.mp4',
-          poster: 'assets/web/intense/vis-1.jpg',
+          src: 'assets/products/intense-gold/media/intense-gold-film-01.mp4',
+          poster: 'assets/products/intense-gold/images/intense-gold-campaign-01.jpg',
         },
         {
           title: 'Chapter III — Intense Film II',
-          src: 'assets/03 - Intense Gold/20 - products/03 - promo/02.mp4',
-          poster: 'assets/web/intense/vis-8.jpg',
+          src: 'assets/products/intense-gold/media/intense-gold-film-02.mp4',
+          poster: 'assets/products/intense-gold/images/intense-gold-campaign-08.jpg',
         },
       ],
     },
     {
       slug: 'enigma-peach',
+      handle: 'enigma-peach',
+      sku: 'SHB-EDP-100-ENG',
+      collection: 'signature-collection',
+      volumeMl: 100,
+      commerce: {
+        provider: 'shopify',
+        productId: null,
+        variantId: null,
+        availableForSale: false,
+        inventoryPolicy: 'waitlist',
+      },
+      crm: {
+        listTag: 'waitlist-enigma-peach',
+        segment: 'signature-collection',
+      },
       aliases: ['enigma', 'enigma-brown', 'velvet-nocturne'],
       key: 'enigma',
       roman: 'IV',
@@ -621,22 +694,22 @@ window.SHEBA_ARCHIVE = {
       muse: {
         name: 'Aleksa',
         role: 'Hostess of the Baroque Salon',
-        portrait: 'assets/web/enigma/muse-portrait.jpg',
-        sheet: 'assets/enigma-character.jpg',
+        portrait: 'assets/products/enigma-peach/images/enigma-peach-muse-portrait.jpg',
+        sheet: 'assets/products/enigma-peach/images/enigma-peach-muse-sheet.jpg',
         quote: 'Enigma doesn’t reveal itself all at once. That’s the mystery.',
       },
       symbol: {
         name: 'The Golden Ring',
-        image: 'assets/web/enigma/symbol.png',
-        scene: 'assets/web/enigma/symbol-scene.jpg',
+        image: 'assets/products/enigma-peach/images/enigma-peach-symbol.png',
+        scene: 'assets/products/enigma-peach/images/enigma-peach-symbol-scene.jpg',
         story:
           'A ring glints in a candlelit dressing salon amid folds of champagne satin, smoky incense and deep plum velvet.',
       },
       totem: {
         name: 'The Silk Moth',
-        sprite: 'assets/web/enigma/creature-sprite.png',
-        scene: 'assets/web/enigma/creature-scene.png',
-        alt: 'assets/web/enigma/creature-sprite.png',
+        sprite: 'assets/products/enigma-peach/images/enigma-peach-totem-sprite.png',
+        scene: 'assets/products/enigma-peach/images/enigma-peach-totem-scene.png',
+        alt: 'assets/products/enigma-peach/images/enigma-peach-totem-sprite.png',
         story: 'Velvet-winged and drawn to candlelight—a nocturnal creature of quiet magnetism.',
       },
       acts: [
@@ -646,7 +719,7 @@ window.SHEBA_ARCHIVE = {
           phase: 'Opening',
           notes: 'Frankincense · Myrrh',
           detail: 'Mystical, warm and captivating — deep resin embers rising in hypnotic smoke.',
-          image: 'assets/web/enigma/note-1.png',
+          image: 'assets/products/enigma-peach/images/enigma-peach-note-01.png',
           imageAlt: 'Frankincense resin and glowing ember in an antique brass censer',
         },
         {
@@ -655,7 +728,7 @@ window.SHEBA_ARCHIVE = {
           phase: 'Heart',
           notes: 'Bakhoor · Sandalwood',
           detail: 'Rich, enveloping and unmistakably Arabian — silk mist layered with sacred bakhoor.',
-          image: 'assets/web/enigma/note-2.png',
+          image: 'assets/products/enigma-peach/images/enigma-peach-note-02.png',
           imageAlt: 'Ivory silk draped in moonlit mist',
         },
         {
@@ -664,25 +737,25 @@ window.SHEBA_ARCHIVE = {
           phase: 'Drydown',
           notes: 'Burned Woods',
           detail: 'Smoky, sensual and lingering — sandalwood, amber and fading embers long into the night.',
-          image: 'assets/web/enigma/note-3.png',
+          image: 'assets/products/enigma-peach/images/enigma-peach-note-03.png',
           imageAlt: 'Sandalwood, glowing amber resin and fading embers',
         },
       ],
       environments: [
-        { title: 'The Master Suite', src: 'assets/web/enigma/env-0.jpg' },
-        { title: 'Plum Salon & Dressing Alcove', src: 'assets/web/enigma/env-1.jpg' },
-        { title: 'Opulent Passage', src: 'assets/web/enigma/env-2.jpg' },
-        { title: 'Plum-Gold Dressing Salon', src: 'assets/web/enigma/env-3.jpg' },
-        { title: 'The Veiled Window Boudoir', src: 'assets/web/enigma/env-4.jpg' },
+        { title: 'The Master Suite', src: 'assets/products/enigma-peach/images/enigma-peach-env-00.jpg' },
+        { title: 'Plum Salon & Dressing Alcove', src: 'assets/products/enigma-peach/images/enigma-peach-env-01.jpg' },
+        { title: 'Opulent Passage', src: 'assets/products/enigma-peach/images/enigma-peach-env-02.jpg' },
+        { title: 'Plum-Gold Dressing Salon', src: 'assets/products/enigma-peach/images/enigma-peach-env-03.jpg' },
+        { title: 'The Veiled Window Boudoir', src: 'assets/products/enigma-peach/images/enigma-peach-env-04.jpg' },
       ],
       gallery: [
-        { label: 'Crystal Flacon', src: 'assets/web/enigma/bottle-hero.jpg' },
-        { label: 'With Ingredients', src: 'assets/web/enigma/bottle-spices.jpg' },
-        { label: 'Reflection', src: 'assets/web/enigma/bottle-reflection.jpg' },
-        { label: 'Baroque Salon', src: 'assets/web/enigma/photo-1.jpg' },
-        { label: 'Outer Presentation', src: 'assets/web/enigma/box-outer-studio.jpg' },
-        { label: 'Inner Sleeve', src: 'assets/web/enigma/box-inner-studio.jpg' },
-        { label: 'Open Coffret', src: 'assets/web/enigma/box-open-scene.jpg' },
+        { label: 'Crystal Flacon', src: 'assets/products/enigma-peach/images/enigma-peach-bottle-hero.jpg' },
+        { label: 'With Ingredients', src: 'assets/products/enigma-peach/images/enigma-peach-bottle-spices.jpg' },
+        { label: 'Reflection', src: 'assets/products/enigma-peach/images/enigma-peach-bottle-reflection.jpg' },
+        { label: 'Baroque Salon', src: 'assets/products/enigma-peach/images/enigma-peach-editorial-01.jpg' },
+        { label: 'Outer Presentation', src: 'assets/products/enigma-peach/images/enigma-peach-box-outer-studio.jpg' },
+        { label: 'Inner Sleeve', src: 'assets/products/enigma-peach/images/enigma-peach-box-inner-studio.jpg' },
+        { label: 'Open Coffret', src: 'assets/products/enigma-peach/images/enigma-peach-box-open-scene.jpg' },
       ],
       unboxing: [
         {
@@ -690,53 +763,53 @@ window.SHEBA_ARCHIVE = {
           short: 'Outer Box',
           title: 'The anticipation.',
           desc: 'Deep bronze-mahogany embossed carton stamped in champagne gold foil.',
-          src: 'assets/web/enigma/box-outer-scene.jpg',
+          src: 'assets/products/enigma-peach/images/enigma-peach-box-outer-scene.jpg',
         },
         {
           step: '02',
           short: 'Inner Sleeve',
           title: 'The veil lifts.',
           desc: 'Smoke drifts from brass censers as the inner sanctuary emerges.',
-          src: 'assets/web/enigma/box-inner-scene.jpg',
+          src: 'assets/products/enigma-peach/images/enigma-peach-box-inner-scene.jpg',
         },
         {
           step: '03',
           short: 'Open Coffret',
           title: 'The unveiling.',
           desc: 'Framed in espresso-brown velvet above a brushed gold plinth, revealing peach-rose crystal.',
-          src: 'assets/web/enigma/box-open-scene.jpg',
+          src: 'assets/products/enigma-peach/images/enigma-peach-box-open-scene.jpg',
         },
         {
           step: '04',
           short: 'The Flacon',
           title: 'Champagne-peach crystal.',
           desc: 'Warm fluted crystal reflecting candlelight through every carved rib.',
-          src: 'assets/web/enigma/bottle-hero.jpg',
+          src: 'assets/products/enigma-peach/images/enigma-peach-bottle-hero.jpg',
         },
         {
           step: '05',
           short: 'The Light',
           title: 'Nocturnal glow.',
           desc: 'Polished gold collar and multifaceted crystal stopper designed to hold evening light.',
-          src: 'assets/web/enigma/bottle-reflection.jpg',
+          src: 'assets/products/enigma-peach/images/enigma-peach-bottle-reflection.jpg',
         },
         {
           step: '06',
           short: 'The Accord',
           title: 'The composition revealed.',
           desc: 'Sacred frankincense, myrrh, bakhoor smoke, sandalwood and dark embers.',
-          src: 'assets/web/enigma/bottle-spices.jpg',
+          src: 'assets/products/enigma-peach/images/enigma-peach-bottle-spices.jpg',
         },
       ],
       visuals: [
-        { title: 'Opulent Vanity Still Life', src: 'assets/web/enigma/vis-1.jpg' },
-        { title: 'Baroque Perfume Elegance', src: 'assets/web/enigma/vis-2.jpg' },
-        { title: 'Golden Vanity Portrait', src: 'assets/web/enigma/vis-3.jpg' },
-        { title: 'Aleksa Perfume Portrait', src: 'assets/web/enigma/vis-4.jpg' },
-        { title: 'Velvet Ritual', src: 'assets/web/enigma/vis-5.jpg' },
-        { title: 'Golden Bath Ritual', src: 'assets/web/enigma/vis-6.jpg' },
-        { title: 'Embroidered Portrait', src: 'assets/web/enigma/vis-7.jpg' },
-        { title: 'Enigma at Sunset', src: 'assets/web/enigma/vis-8.jpg' },
+        { title: 'Opulent Vanity Still Life', src: 'assets/products/enigma-peach/images/enigma-peach-campaign-01.jpg' },
+        { title: 'Baroque Perfume Elegance', src: 'assets/products/enigma-peach/images/enigma-peach-campaign-02.jpg' },
+        { title: 'Golden Vanity Portrait', src: 'assets/products/enigma-peach/images/enigma-peach-campaign-03.jpg' },
+        { title: 'Aleksa Perfume Portrait', src: 'assets/products/enigma-peach/images/enigma-peach-campaign-04.jpg' },
+        { title: 'Velvet Ritual', src: 'assets/products/enigma-peach/images/enigma-peach-campaign-05.jpg' },
+        { title: 'Golden Bath Ritual', src: 'assets/products/enigma-peach/images/enigma-peach-campaign-06.jpg' },
+        { title: 'Embroidered Portrait', src: 'assets/products/enigma-peach/images/enigma-peach-campaign-07.jpg' },
+        { title: 'Enigma at Sunset', src: 'assets/products/enigma-peach/images/enigma-peach-campaign-08.jpg' },
       ],
       films: [],
     },
@@ -821,5 +894,66 @@ window.SHEBA_ARCHIVE = {
     const converted = Math.round(Number(aedAmount || this.basePriceAED) * c.rate);
     const formattedNum = converted.toLocaleString('en-US');
     return `${c.symbol}${formattedNum}`;
+  },
+
+  escapeHtml(value) {
+    return String(value ?? '')
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  },
+
+  assetUrl(relativePath) {
+    const clean = String(relativePath || '').replace(/^\/+/, '');
+    if (!this.assetBaseUrl) return clean;
+    return `${this.assetBaseUrl.replace(/\/+$/, '')}/${clean}`;
+  },
+
+  isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(email || '').trim());
+  },
+
+  async submitLead({ type, email, fragrance = null }) {
+    const cleanEmail = String(email || '').trim().toLowerCase();
+    if (!this.isValidEmail(cleanEmail)) {
+      return { ok: false, message: 'Please enter a valid email address.' };
+    }
+
+    // Basic client-side rate limit (1 submission per 5 seconds)
+    const now = Date.now();
+    if (this._lastLeadSubmitAt && now - this._lastLeadSubmitAt < 5000) {
+      return { ok: false, message: 'Please wait a moment before submitting again.' };
+    }
+    this._lastLeadSubmitAt = now;
+
+    const payload = {
+      type: type === 'waitlist' ? 'waitlist' : 'newsletter',
+      email: cleanEmail,
+      currency: this.getCurrency().code,
+      sku: fragrance?.sku || null,
+      handle: fragrance?.handle || null,
+      crmTag: fragrance?.crm?.listTag || 'newsletter-maison-sheba',
+      submittedAt: new Date().toISOString(),
+    };
+
+    const crm = this.integrations?.crm;
+    if (crm?.enabled && crm.endpoint) {
+      try {
+        const res = await fetch(crm.endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify(payload),
+        });
+        if (!res.ok) throw new Error('Lead submission failed');
+        return { ok: true, remote: true, payload };
+      } catch {
+        return { ok: false, message: 'Could not reach Maison Sheba right now. Please try again.' };
+      }
+    }
+
+    return { ok: true, remote: false, payload };
   },
 };
