@@ -64,8 +64,6 @@
     const slide = f.gallery[idx];
     heroImg.src = slide.src;
     heroImg.alt = `Sheba ${f.name} — ${slide.label}`;
-    const isStudioPack = /hero|reflection|spices|studio/i.test(slide.src);
-    heroImg.classList.toggle('contain-mode', isStudioPack);
     counterEl.innerHTML = `${String(idx + 1).padStart(2, '0')} <span>/ 0${f.gallery.length}</span>`;
     thumbBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === idx)));
   }
