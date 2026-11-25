@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The Collection | SHEBA</title>
+  <meta name="description" content="Explore the architecture, olfactory acts, muse, emblem, unboxing ritual and campaign visuals of a Sheba fragrance chapter.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=3">
+</head>
+<body id="page-top">
+  <a class="skip" href="#product">Skip to fragrance details</a>
+
+  <!-- Announcement Bar -->
+  <div class="announcement" role="region" aria-label="Maison notice">
+    <span class="announcement-text">MAISON SHEBA · LUXURY EAU DE PARFUM 100ML · WHERE EVERY FRAGRANCE HOLDS A SECRET</span>
+  </div>
+
+  <!-- Sticky Navigation Header -->
+  <header class="site-header">
+    <button class="mobile-menu" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav class="header-nav header-nav-left" aria-label="Primary navigation">
+      <a href="index.html">Collection</a>
+      <a href="#world">The World</a>
+      <a href="#scent">Three Acts</a>
+    </nav>
+    <a class="logo" href="index.html" aria-label="Sheba home">SHEBA<span>A SCENT BEYOND TIME</span></a>
+    <nav class="header-nav header-nav-right" aria-label="Chapter sections">
+      <a href="#story">Chronicle</a>
+      <a href="#object">The Object</a>
+      <a href="#lookbook">Visuals</a>
+      <button class="saved-pill" id="saved-trigger" type="button">
+        <span>Saved</span>
+        <span class="pill-count" id="saved-count">0</span>
+      </button>
+    </nav>
+  </header>
+
+  <main id="pdp-main" hidden>
+    <!-- 1. ABOVE-THE-FOLD 50/50 ASYMMETRIC SPLIT (Potion Paris PDP Hero) -->
+    <section class="pdp-hero" id="product" aria-labelledby="pdp-title">
+      <!-- Left Warm Parchment Gallery -->
+      <div class="pdp-gallery-col">
+        <div class="pdp-stage-frame">
+          <div class="pdp-chapter-badge">
+            <span>CHAPTER</span>
+            <strong id="pdp-chapter-roman">I</strong>
+          </div>
+          <img id="pdp-hero-img" src="" alt="">
+        </div>
+
+        <div class="pdp-gallery-controls">
+          <div class="pdp-counter" id="pdp-gallery-counter">01 <span>/ 07</span></div>
+          <div class="pdp-thumbs" id="pdp-thumbs" aria-label="Product gallery views"></div>
+        </div>
+      </div>
+
+      <!-- Right Deep Burgundy Buy-Box -->
+      <div class="pdp-buy-col">
+        <div class="pdp-buy-inner">
+          <div class="pdp-eyebrow-row">
+            <p class="eyebrow" id="pdp-eyebrow">THE SHEBA ARCHIVE · EAU DE PARFUM</p>
+            <a class="pdp-back-mini" href="index.html#worlds">← ALL CHAPTERS</a>
+          </div>
+
+          <h1 id="pdp-title"></h1>
+          <p class="pdp-tagline" id="pdp-tagline"></p>
+          <p class="pdp-story" id="pdp-story"></p>
+          <p class="pdp-aphorism" id="pdp-aphorism"></p>
+          <p class="pdp-character-line" id="pdp-character-line"></p>
+
+          <div class="pdp-status-row">
+            <div class="pdp-status-left">
+              <span class="pdp-status-big" id="pdp-price" data-price-aed="489">AED 489</span>
+              <span class="pdp-volume" id="pdp-edition">100ML · 3.4 FL. OZ. · EAU DE PARFUM</span>
+              <span class="pdp-sold-pill" id="pdp-status">SOLD OUT</span>
+            </div>
+            <a class="text-link-gold" href="#scent">Explore the notes ↓</a>
+          </div>
+
+          <div class="pdp-primary-bar">
+            <button class="btn btn-gold btn-full" id="pdp-notify-btn" type="button">
+              <span id="pdp-notify-left">INTRIGUE PINK · 100ML · SOLD OUT</span>
+              <span id="pdp-notify-right">NOTIFY ME · AED 489</span>
+            </button>
+            <button class="btn btn-outline-gold btn-full" id="pdp-save-btn" type="button">
+              <span id="pdp-save-left">KEEP IN YOUR SELECTION</span>
+              <span id="pdp-save-right">SAVE TO FAVOURITES ♥</span>
+            </button>
+          </div>
+
+          <!-- Inset Emblem Card (Potion Paris promo inset style) -->
+          <div class="pdp-emblem-box">
+            <img id="pdp-emblem-img" src="" alt="">
+            <div>
+              <strong id="pdp-emblem-name"></strong>
+              <p id="pdp-emblem-story"></p>
+            </div>
+            <a class="btn btn-outline-gold" href="#story">LORE ↓</a>
+          </div>
+
+          <!-- 3-Column Hairline Value Grid -->
+          <div class="pdp-values-grid">
+            <div class="pdp-value-cell">
+              <span>PRESENCE</span>
+              <small id="pdp-val-presence"></small>
+            </div>
+            <div class="pdp-value-cell">
+              <span>BEST WORN</span>
+              <small id="pdp-val-worn"></small>
+            </div>
+            <div class="pdp-value-cell">
+              <span>TOTEM</span>
+              <small id="pdp-val-totem"></small>
+            </div>
+          </div>
+
+          <!-- Bottom Teaser Card (Campaign Film or World Lore) -->
+          <a class="pdp-teaser-card" id="pdp-teaser-card" href="#world">
+            <img id="pdp-teaser-thumb" src="" alt="">
+            <div>
+              <span id="pdp-teaser-eyebrow">ENTER THE ARCHITECTURE</span>
+              <strong id="pdp-teaser-title">Explore the five rooms of this world</strong>
+            </div>
+            <span class="circle-btn" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. THREE-COLUMN MANIFESTO STRIP -->
+    <section class="manifesto-strip" aria-label="Chapter pillars">
+      <div class="manifesto-grid">
+        <div class="manifesto-item">
+          <span class="manifesto-num">01</span>
+          <div>
+            <strong>A fragrance to wear</strong>
+            <span id="pdp-manifesto-1"></span>
+          </div>
+        </div>
+        <div class="manifesto-item">
+          <span class="manifesto-num">02</span>
+          <div>
+            <strong>An object to keep</strong>
+            <span>FLUTED CRYSTAL · EMBOSSED VELVET COFFRET</span>
+          </div>
+        </div>
+        <div class="manifesto-item">
+          <span class="manifesto-num">03</span>
+          <div>
+            <strong>A world to enter</strong>
+            <span id="pdp-manifesto-3"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. WORLD ARCHITECTURE & 5-ROOM EXPLORER (04 - environment) -->
+    <section class="pdp-world-section" id="world" aria-labelledby="pdp-world-title">
+      <div class="pdp-world-hero">
+        <img id="pdp-world-img" src="" alt="" loading="lazy">
+        <div class="pdp-world-scrim" aria-hidden="true"></div>
+        <span class="pdp-vertical-label" id="pdp-vertical-label">THE SHEBA ARCHIVE · CHAPTER I</span>
+        <div class="pdp-world-overlay">
+          <div class="pdp-world-overlay-inner">
+            <p class="eyebrow" id="pdp-world-eyebrow">04 ENVIRONMENTS · ARCHITECTURAL STUDY</p>
+            <h2 id="pdp-world-title"></h2>
+            <p id="pdp-world-story"></p>
+          </div>
+        </div>
+      </div>
+      <div class="pdp-rooms-bar">
+        <div class="pdp-rooms-grid" id="pdp-rooms-grid" role="tablist" aria-label="Select architectural view"></div>
+      </div>
+    </section>
+
+    <!-- 4. OLFACTORY PYRAMID — "One fragrance. Three acts." (03 - supporting elements) -->
+    <section class="pdp-scent-section on-parchment" id="scent" aria-labelledby="pdp-scent-title">
+      <div class="container pdp-scent-header">
+        <div>
+          <p class="eyebrow">THE FRAGRANCE, PERFORMED · SUPPORTING ELEMENTS</p>
+          <h2 id="pdp-scent-title">One fragrance. Three <em>acts.</em></h2>
+        </div>
+        <div>
+          <p id="pdp-scent-intro">Select each chapter of the composition to inspect its sculptural note artwork and sensory progression.</p>
+          <div class="pdp-scent-timeline-label" id="pdp-scent-timeline-label"></div>
+        </div>
+      </div>
+
+      <div class="pdp-scent-stage-wrap">
+        <div class="pdp-scent-stage">
+          <div class="pdp-scent-visual">
+            <img id="pdp-act-img" src="" alt="">
+            <div class="pdp-scent-visual-cap">
+              <span id="pdp-act-cap-left">ACT I · OPENING</span>
+              <span id="pdp-act-cap-right">01 / 03</span>
+            </div>
+          </div>
+
+          <div class="pdp-acts-list" id="pdp-acts-list" role="tablist" aria-label="Fragrance acts"></div>
+        </div>
+
+        <div class="pdp-cadence-bar" id="pdp-cadence-bar"></div>
+
+        <div class="pdp-wear-strip">
+          <div class="pdp-wear-grid">
+            <div class="pdp-wear-cell">
+              <span>PRESENCE</span>
+              <strong id="pdp-wear-presence"></strong>
+            </div>
+            <div class="pdp-wear-cell">
+              <span>STATEMENT</span>
+              <strong id="pdp-wear-statement"></strong>
+            </div>
+            <div class="pdp-wear-cell">
+              <span>BEST WORN</span>
+              <strong id="pdp-wear-when"></strong>
+            </div>
+            <div class="pdp-wear-cell">
+              <span>EMBLEM</span>
+              <strong id="pdp-wear-emblem"></strong>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. MUSE, SYMBOL & TOTEM CHRONICLE (01 - character, 02 - symbol, 03 - creature) -->
+    <section class="pdp-chronicle-section" id="story" aria-labelledby="pdp-chronicle-title">
+      <div class="container">
+        <div class="section-header-left">
+          <div>
+            <p class="eyebrow">MAISON SHEBA PRESENTS · THE CHAPTER CHRONICLE</p>
+            <h2 id="pdp-chronicle-title">This fragrance opens a <em>world.</em></h2>
+          </div>
+          <p class="section-note" id="pdp-chronicle-sub"></p>
+        </div>
+
+        <div class="pdp-chronicle-card">
+          <div class="pdp-chronicle-left">
+            <div class="pdp-chronicle-img-wrap">
+              <img id="pdp-muse-img" src="" alt="" loading="lazy">
+              <div class="pdp-character-toggle" role="group" aria-label="Switch muse view">
+                <button type="button" id="btn-view-portrait" aria-pressed="true">Portrait</button>
+                <button type="button" id="btn-view-sheet" aria-pressed="false">Character Sheet</button>
+                <button type="button" id="btn-view-emblem-scene" aria-pressed="false">Emblem Scene</button>
+              </div>
+            </div>
+            <div class="pdp-gold-bar">
+              <div>
+                <span id="pdp-gold-bar-label">THE EMBLEM · CHAPTER I</span>
+                <strong id="pdp-gold-bar-title"></strong>
+              </div>
+              <button class="pdp-gold-bar-btn" id="pdp-open-storybook" type="button" hidden>READ THE LEGEND ↗</button>
+              <span id="pdp-gold-bar-sig" aria-hidden="true">✦</span>
+            </div>
+          </div>
+
+          <div class="pdp-chronicle-right">
+            <div>
+              <div class="chronicle-emblem-row" style="margin-top:0">
+                <img id="pdp-chronicle-symbol" src="" alt="" loading="lazy">
+                <div>
+                  <h4 id="pdp-chronicle-symbol-name"></h4>
+                  <p id="pdp-chronicle-symbol-desc"></p>
+                </div>
+              </div>
+              <p class="chronicle-legend" id="pdp-inspiration"></p>
+              <div class="pdp-personality-grid" id="pdp-personality-grid"></div>
+            </div>
+
+            <div class="pdp-lore-movements">
+              <div class="pdp-lore-row">
+                <b>I</b>
+                <div>
+                  <strong id="pdp-lore-muse-title"></strong>
+                  <small id="pdp-lore-muse-desc"></small>
+                </div>
+              </div>
+              <div class="pdp-lore-row">
+                <b>II</b>
+                <div>
+                  <strong id="pdp-lore-emblem-title"></strong>
+                  <small id="pdp-lore-emblem-desc"></small>
+                </div>
+              </div>
+              <div class="pdp-lore-row">
+                <b>III</b>
+                <div>
+                  <strong id="pdp-lore-totem-title"></strong>
+                  <small id="pdp-lore-totem-desc"></small>
+                </div>
+              </div>
+            </div>
+
+            <div class="pdp-totem-strip">
+              <img id="pdp-totem-img" src="" alt="" loading="lazy">
+              <div>
+                <p class="eyebrow" style="margin-bottom:4px">TOTEM CREATURE · SUPPORTING ELEMENT</p>
+                <strong id="pdp-totem-name" style="font-size:22px;font-weight:400;color:var(--gold-soft);display:block"></strong>
+                <p id="pdp-totem-story" style="font-size:15px;color:var(--muted-dark)"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. THE OBJECT — 6-MOMENT UNBOXING SHOWCASE (20 - products) -->
+    <section class="ritual-band" id="object" aria-labelledby="pdp-object-title">
+      <div class="container">
+        <div class="ritual-top">
+          <div>
+            <p class="eyebrow" id="pdp-object-eyebrow">THE OBJECT · 20 PRODUCTS</p>
+            <h2 id="pdp-object-title">The art of <em>unveiling.</em></h2>
+          </div>
+          <p class="ritual-top-right">Six moments from embossed presentation box to fluted crystal flacon and raw accord study.</p>
+        </div>
+
+        <div class="ritual-frame">
+          <div class="ritual-media">
+            <img id="pdp-unbox-img" src="" alt="" loading="lazy">
+            <div class="ritual-media-caption">
+              <span>SIX MOMENTS · ONE OBJECT TO KEEP</span>
+              <span id="pdp-unbox-count">01 / 06</span>
+            </div>
+          </div>
+
+          <div class="ritual-copy">
+            <div>
+              <p class="eyebrow" id="pdp-unbox-eyebrow">MOMENT 01 — 06</p>
+              <div class="ritual-step-num" id="pdp-unbox-num">01</div>
+              <h3 id="pdp-unbox-title"></h3>
+              <p id="pdp-unbox-desc"></p>
+            </div>
+            <div class="ritual-controls" style="margin-top:32px">
+              <span class="ritual-specs">100ML · FACETED CRYSTAL · GOLD COLLAR</span>
+              <div class="ritual-arrow-group">
+                <button class="circle-btn" id="pdp-unbox-prev" type="button" aria-label="Previous moment">←</button>
+                <button class="circle-btn" id="pdp-unbox-next" type="button" aria-label="Next moment">→</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="pdp-unboxing-thumbs" id="pdp-unbox-thumbs" role="tablist" aria-label="Unboxing moments"></div>
+      </div>
+    </section>
+
+    <!-- 7. CAMPAIGN FILM THEATER (18 - promos / 03 - promo) -->
+    <section class="pdp-film-section" id="film" hidden aria-labelledby="pdp-film-title">
+      <div class="container">
+        <div class="section-header-left">
+          <div>
+            <p class="eyebrow">18 PROMOS · MOVING PORTRAIT</p>
+            <h2 id="pdp-film-title">The campaign <em>film.</em></h2>
+          </div>
+          <div class="pdp-film-switcher" id="pdp-film-switcher"></div>
+        </div>
+        <div class="pdp-film-frame">
+          <video id="pdp-film-video" controls playsinline preload="none"></video>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. EDITORIAL VISUAL LOOKBOOK (05 - visuals on Warm Parchment) -->
+    <section class="pdp-lookbook-section on-parchment" id="lookbook" aria-labelledby="pdp-lookbook-title">
+      <div class="container">
+        <div class="section-header-left">
+          <div>
+            <p class="eyebrow">05 VISUALS · CAMPAIGN PHOTOGRAPHY</p>
+            <h2 id="pdp-lookbook-title">Frames from the <em>world.</em></h2>
+          </div>
+          <p class="section-note" style="color:var(--ink-muted)">Select any editorial plate to open the full-screen gallery viewer.</p>
+        </div>
+        <div class="pdp-lookbook-grid" id="pdp-lookbook-grid"></div>
+      </div>
+    </section>
+
+    <!-- 9. TABBED FRAGRANCE GUIDE & FAQ CONCIERGE (Potion Paris #details) -->
+    <section class="pdp-faq-section on-parchment" id="details" aria-labelledby="pdp-faq-title">
+      <div class="container">
+        <p class="eyebrow">BEFORE IT BECOMES YOURS · FRAGRANCE DETAILS</p>
+        <h2 id="pdp-faq-title">A little <em>closer.</em></h2>
+
+        <div class="pdp-faq-grid">
+          <div class="pdp-faq-visual">
+            <img id="pdp-faq-img" src="" alt="" loading="lazy">
+            <div class="pdp-faq-visual-foot">
+              <div>
+                <p class="eyebrow" style="margin-bottom:4px">EAU DE PARFUM · 100ML · <span data-price-aed="489">AED 489</span></p>
+                <strong id="pdp-faq-card-name" style="font-size:24px;font-weight:400"></strong>
+              </div>
+              <span class="footer-pill" style="border-color:var(--ink);color:var(--ink)">SOLD OUT</span>
+            </div>
+          </div>
+
+          <div>
+            <p class="eyebrow">YOUR QUESTIONS, ANSWERED</p>
+            <div class="pdp-faq-tabs" id="pdp-faq-tabs" role="tablist" aria-label="FAQ categories">
+              <button class="pdp-faq-tab" type="button" role="tab" data-faq="fragrance" aria-selected="true">THE FRAGRANCE</button>
+              <button class="pdp-faq-tab" type="button" role="tab" data-faq="world" aria-selected="false">THE WORLD</button>
+              <button class="pdp-faq-tab" type="button" role="tab" data-faq="availability" aria-selected="false">PRICING &amp; STOCK</button>
+            </div>
+            <div id="pdp-faq-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. CONTINUE EXPLORING CROSS-SELL (Other 3 Chapters) -->
+    <section class="pdp-more-section" id="library" aria-labelledby="pdp-more-title">
+      <div class="container">
+        <div class="section-header-left">
+          <div>
+            <p class="eyebrow">THE SHEBA COLLECTION · MEET THE OTHERS</p>
+            <h2 id="pdp-more-title">Continue <em>exploring.</em></h2>
+          </div>
+          <a class="btn btn-outline-gold" href="index.html#worlds">VIEW ALL FOUR WORLDS →</a>
+        </div>
+        <div class="pdp-more-grid" id="pdp-more-grid"></div>
+      </div>
+    </section>
+
+    <!-- 11. CLOSING WARM PARCHMENT CHAPTER BAND (Potion Paris #closing) -->
+    <section class="pdp-closing-band on-parchment" id="closing">
+      <div class="pdp-closing-photo">
+        <img id="pdp-closing-img" src="" alt="" loading="lazy">
+      </div>
+      <div class="pdp-closing-box">
+        <p class="eyebrow" id="pdp-closing-eyebrow">CHAPTER I · SHEBA</p>
+        <h2 id="pdp-closing-title">A world to <em>remember.</em></h2>
+        <p id="pdp-closing-copy"></p>
+        <div class="pdp-closing-divider" aria-hidden="true"></div>
+        <div class="pdp-closing-price-row">
+          <span class="pdp-closing-price" id="pdp-closing-price" data-price-aed="489">AED 489</span>
+          <span class="eyebrow" id="pdp-closing-status" style="margin-bottom:0">100ML EAU DE PARFUM · SOLD OUT</span>
+        </div>
+        <div class="pdp-closing-actions">
+          <button class="btn btn-dark" id="pdp-closing-notify" type="button">NOTIFY ME ON RESTOCK · AED 489 →</button>
+          <button class="btn btn-outline-dark" id="pdp-closing-save" type="button">SAVE TO FAVOURITES ♥</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <section id="fragrance-missing" class="container" style="padding:120px 0;text-align:center" hidden>
+    <p class="eyebrow">MAISON SHEBA</p>
+    <h1>This fragrance could not be <em>found.</em></h1>
+    <p style="margin:20px 0 32px;color:var(--muted-dark)">Return to the collection to explore Intrigue Pink, Dynasty Green, Intense Gold, or Enigma Peach.</p>
+    <a class="btn btn-gold" href="index.html#worlds">EXPLORE THE COLLECTION →</a>
+  </section>
+
+  <!-- Sticky Left-Edge Vertical Tab (Signature Potion Paris PDP Detail) -->
+  <button class="sticky-left-tab" id="sticky-left-tab" type="button" aria-label="Notify me when back in stock">
+    <span class="sticky-left-plus" id="sticky-left-icon">+</span>
+    <span class="sticky-left-text" id="sticky-left-text">NOTIFY ME · AED 489</span>
+  </button>
+
+  <!-- Secret Archive Storybook Reader Dialog (Archive No. 02 · The Forbidden Portrait) -->
+  <dialog id="storybook-dialog" class="storybook-dialog on-parchment" aria-labelledby="storybook-title">
+    <button class="dialog-close" type="button" aria-label="Close legend">×</button>
+    <div class="storybook-head">
+      <img id="storybook-symbol" src="" alt="">
+      <div>
+        <p class="eyebrow" id="storybook-edition"></p>
+        <h2 id="storybook-title"></h2>
+        <p class="italic" id="storybook-subtitle" style="font-size:21px;margin-top:4px"></p>
+      </div>
+    </div>
+    <p class="storybook-opening" id="storybook-opening"></p>
+    <div class="storybook-body" id="storybook-body"></div>
+    <div class="storybook-pillars" id="storybook-pillars"></div>
+    <div class="storybook-foot">
+      <strong id="storybook-specs"></strong>
+      <span id="storybook-disclaimer"></span>
+    </div>
+  </dialog>
+
+  <footer class="site-footer" aria-label="Site footer"></footer>
+
+  <script src="data.js?v=3" defer></script>
+  <script src="footer.js?v=3" defer></script>
+  <script src="product.js?v=3" defer></script>
+</body>
+</html>

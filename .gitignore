@@ -1,0 +1,12 @@
+# Exclude raw high-res source PNG/JPEG folders (the site uses dist/assets/web/ instead)
+dist/assets/01 - Intrigue Pink/**/*.png
+dist/assets/01 - Intrigue Pink/**/*.jpeg
+dist/assets/02 - Dynasty Green/**/*.png
+dist/assets/03 - Intense Gold/**/*.png
+dist/assets/04 - Enigma Brown/**/*.png
+
+# Keep the campaign .mp4 promo videos (11–22 MB each, well within GitHub limits)
+!dist/assets/**/*.mp4
+
+# Optional: exclude legacy binary/archive file
+sheba-site/
