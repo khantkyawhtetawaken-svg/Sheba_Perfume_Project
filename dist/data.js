@@ -162,7 +162,7 @@ window.SHEBA_ARCHIVE = {
           notes: 'Pineapple Brûlée',
           detail:
             'Golden. Caramelised. Irresistible. The moment the prince first discovers the princess’s portrait—a sudden fascination before a single word is spoken.',
-          image: 'assets/products/intrigue-pink/images/intrigue-pink-note-01.png',
+          image: 'assets/products/intrigue-pink/images/intrigue-pink-note-01.png?v=2',
           imageAlt: 'Golden brûlée pineapple resting on rose silk',
         },
         {
@@ -531,7 +531,7 @@ window.SHEBA_ARCHIVE = {
           phase: 'Opening',
           notes: 'Oud · Amber · Sandalwood · Vanilla',
           detail: 'Bold and captivating. An opening that immediately draws attention.',
-          image: 'assets/products/intense-gold/images/intense-gold-note-01.png',
+          image: 'assets/products/intense-gold/images/intense-gold-note-01.png?v=2',
           imageAlt: 'Dark oud wood with rising incense smoke and obsidian amber crystal',
         },
         {
