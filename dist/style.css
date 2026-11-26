@@ -4324,9 +4324,12 @@ em,
   }
   .credibility-grid,
   .manifesto-grid,
-  .films-grid,
-  .pdp-more-grid {
+  .films-grid {
     grid-template-columns: 1fr;
+  }
+  .pdp-more-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
   }
   .credibility-item + .credibility-item,
   .manifesto-item + .manifesto-item {
@@ -4424,7 +4427,51 @@ em,
     flex-direction: column;
     align-items: stretch;
   }
+  /* Match Potion Paris 2-column mobile grid for "Enter their world" & product cards */
   .worlds-grid,
+  .pdp-more-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .world-card .card-roman {
+    top: 8px;
+    left: 8px;
+    width: 26px;
+    height: 26px;
+    font-size: 12px;
+  }
+  .world-card .card-sold-badge {
+    top: 8px;
+    right: 8px;
+    padding: 3px 6px;
+    font-size: 7.5px;
+    letter-spacing: 0.1em;
+  }
+  .world-card-footer {
+    padding: 12px 10px 14px;
+  }
+  .world-card-footer h3 {
+    font-size: 19px;
+    line-height: 1.12;
+  }
+  .world-card-meta {
+    font-size: 8.5px;
+    letter-spacing: 0.08em;
+    line-height: 1.35;
+  }
+  .world-card-price-row {
+    margin-top: 8px;
+    padding-top: 8px;
+    gap: 4px 8px;
+    flex-wrap: wrap;
+  }
+  .world-card-price {
+    font-size: 16px;
+  }
+  .world-card-cta {
+    font-size: 8.5px;
+    letter-spacing: 0.1em;
+  }
   .shelf-strip-grid,
   .table-grid,
   .finder-grid,
