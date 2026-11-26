@@ -4322,6 +4322,95 @@ em,
     font-size: 10px;
     letter-spacing: 0.1em;
   }
+  /* Potion Paris-style stacked compact mobile hero (fits cleanly above the fold) */
+  .arrival {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    min-height: 0;
+    background: var(--burgundy);
+    border-bottom: 1px solid var(--hairline-gold);
+  }
+  .arrival-media {
+    position: relative;
+    inset: auto;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-bottom: 1px solid var(--gold);
+    overflow: hidden;
+  }
+  .arrival-media img {
+    object-position: center 45%;
+    animation: none;
+  }
+  .arrival-scrim {
+    display: none;
+  }
+  .arrival-inner {
+    width: 100%;
+    padding: 20px 20px 26px;
+  }
+  .arrival-content {
+    max-width: 100%;
+  }
+  .arrival-content > .eyebrow {
+    font-size: 9.5px;
+    letter-spacing: 0.16em;
+    margin-bottom: 8px;
+  }
+  .arrival-content h1 {
+    font-size: clamp(30px, 8.4vw, 42px);
+    line-height: 0.98;
+    margin-bottom: 14px;
+  }
+  .hero-promo-card {
+    background: var(--obsidian);
+    padding: 14px 16px 15px;
+    margin-bottom: 16px;
+    max-width: 100%;
+  }
+  .hero-promo-card .eyebrow {
+    font-size: 9.5px;
+    margin-bottom: 6px;
+  }
+  .hero-promo-card p:not(.eyebrow) {
+    font-size: 15px;
+    line-height: 1.38;
+  }
+  .hero-promo-divider {
+    margin: 10px 0;
+  }
+  .hero-promo-sub {
+    font-size: 13.5px !important;
+    line-height: 1.35 !important;
+  }
+  .arrival-actions {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: 12px 16px;
+  }
+  .arrival-actions .btn-gold {
+    padding: 13px 16px;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    white-space: nowrap;
+  }
+  .arrival-actions .btn-outline-gold {
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--hairline-gold-strong);
+    padding: 4px 0;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+  }
+  .arrival-actions .btn-outline-gold:hover {
+    background: transparent;
+    color: var(--ivory);
+    border-color: var(--ivory);
+  }
   .credibility-grid,
   .manifesto-grid,
   .films-grid {
@@ -4424,8 +4513,10 @@ em,
     gap: 6px 12px;
   }
   .arrival-actions {
-    flex-direction: column;
-    align-items: stretch;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 16px;
   }
   /* Match Potion Paris 2-column mobile grid for "Enter their world" & product cards */
   .worlds-grid,
