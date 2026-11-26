@@ -4411,7 +4411,25 @@ em,
     color: var(--ivory);
     border-color: var(--ivory);
   }
-  .credibility-grid,
+  /* Keep Credibility strip as a single compact 3-column horizontal row on mobile (like Potion Paris) */
+  .credibility-grid {
+    width: 100%;
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .credibility-item {
+    padding: 14px 8px;
+    gap: 3px;
+    min-width: 0;
+  }
+  .credibility-title {
+    font-size: 14.5px;
+    line-height: 1.15;
+  }
+  .credibility-sub {
+    font-size: 7.5px;
+    letter-spacing: 0.08em;
+    line-height: 1.3;
+  }
   .manifesto-grid,
   .films-grid {
     grid-template-columns: 1fr;
@@ -4420,7 +4438,6 @@ em,
     grid-template-columns: repeat(2, 1fr);
     gap: 14px;
   }
-  .credibility-item + .credibility-item,
   .manifesto-item + .manifesto-item {
     border-left: 0;
     border-top: 1px solid var(--hairline-gold);
