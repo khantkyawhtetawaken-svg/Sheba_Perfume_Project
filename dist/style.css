@@ -55,6 +55,10 @@ video {
   display: block;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 button,
 a {
   -webkit-tap-highlight-color: transparent;
@@ -784,7 +788,7 @@ em,
    =========================== */
 .arrival {
   position: relative;
-  min-height: clamp(610px, 78vh, 760px);
+  min-height: clamp(610px, 78vh, 960px);
   display: flex;
   align-items: center;
   overflow: hidden;
@@ -801,7 +805,7 @@ em,
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 64% 50%;
+  object-position: 64% 35%;
   animation: heroReveal 1.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
@@ -1097,6 +1101,7 @@ em,
   grid-template-columns: 1.05fr 0.95fr;
   border: 1px solid var(--hairline-gold);
   background: var(--burgundy);
+  touch-action: pan-y;
 }
 
 .carousel-visual {
@@ -1106,7 +1111,8 @@ em,
   overflow: hidden;
 }
 
-.carousel-visual img {
+.carousel-visual img,
+.carousel-visual video {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -1292,11 +1298,14 @@ em,
 .archive-shelf {
   margin-top: 88px;
   border-top: 1px solid var(--hairline-gold);
+  background: var(--espresso);
 }
 
 .shelf-hero {
   position: relative;
-  height: clamp(340px, 46vw, 560px);
+  width: 100%;
+  aspect-ratio: 1983 / 793;
+  height: auto;
   overflow: hidden;
   background: var(--espresso);
 }
@@ -1305,7 +1314,7 @@ em,
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 54%;
+  object-position: center;
 }
 
 .shelf-hero-scrim {
@@ -1325,6 +1334,16 @@ em,
   background: var(--obsidian);
   border-top: 1px solid var(--hairline-gold);
   border-bottom: 1px solid var(--hairline-gold);
+}
+
+.shelf-link-media {
+  display: none;
+}
+
+.shelf-link-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
 }
 
 .shelf-strip-grid {
@@ -1470,7 +1489,56 @@ em,
   max-width: 100%;
   object-fit: contain;
   filter: drop-shadow(0 16px 24px rgba(27, 8, 16, 0.18));
-  transition: transform 0.35s ease;
+  transition: transform 0.35s ease, opacity 0.3s ease;
+}
+
+@keyframes noteReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes textReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes tilePulse {
+  0% {
+    transform: scale(0.96);
+    box-shadow: 0 0 0 0 rgba(205, 162, 82, 0.55);
+  }
+  60% {
+    transform: scale(1.015);
+    box-shadow: 0 0 0 8px rgba(205, 162, 82, 0);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(205, 162, 82, 0);
+  }
+}
+
+.is-animating-note {
+  animation: noteReveal 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.is-animating-text {
+  animation: textReveal 0.32s ease-out both;
+}
+
+.table-tile.is-clicked {
+  animation: tilePulse 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .table-active-inner h3 {
@@ -4236,6 +4304,9 @@ em,
   .pdp-faq-grid {
     grid-template-columns: 1fr;
   }
+  .table-layout > div:last-child {
+    order: -1;
+  }
   .carousel-panel,
   .chronicle-copy,
   .ritual-copy,
@@ -4247,6 +4318,10 @@ em,
   .carousel-visual {
     min-height: 0;
     height: clamp(320px, 82vw, 440px);
+  }
+  .carousel-counter::before {
+    content: 'SWIPE  ·  ';
+    opacity: 0.78;
   }
   .chronicle-visual {
     min-height: 0;
@@ -4442,6 +4517,75 @@ em,
     border-left: 0;
     border-top: 1px solid var(--hairline-gold);
   }
+  /* Potion Paris-style mobile 2x2 cabinet grid for "Four flacons to remember." */
+  .archive-shelf {
+    margin-top: 56px;
+  }
+  .shelf-hero {
+    height: auto;
+    aspect-ratio: auto;
+    max-width: 100%;
+    background: var(--obsidian);
+    padding: 36px 4vw 20px;
+  }
+  .shelf-hero img,
+  .shelf-hero-scrim {
+    display: none;
+  }
+  .shelf-hero-copy {
+    position: static;
+  }
+  .shelf-strip {
+    border-top: 0;
+    padding: 0 4vw 42px;
+  }
+  .shelf-strip-grid {
+    width: 100%;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+  }
+  .shelf-link {
+    padding: 0;
+    border: 1px solid var(--hairline-gold) !important;
+    background: var(--dark);
+    overflow: hidden;
+  }
+  .shelf-link-media {
+    display: block;
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: var(--espresso);
+    border-bottom: 1px solid var(--hairline-gold);
+  }
+  .shelf-link-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .shelf-link-body {
+    padding: 12px 10px 14px;
+  }
+  .shelf-link-title {
+    font-size: 18px;
+    line-height: 1.15;
+  }
+  .shelf-link-notes {
+    font-size: 12.5px;
+    line-height: 1.35;
+  }
+  .shelf-link-foot {
+    margin-top: 8px;
+    padding-top: 8px;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+  .shelf-link-price {
+    font-size: 12px;
+  }
+  .shelf-link-status {
+    font-size: 8px;
+  }
   .section-header-left,
   .ritual-top {
     flex-direction: column;
@@ -4580,8 +4724,75 @@ em,
     font-size: 8.5px;
     letter-spacing: 0.1em;
   }
-  .shelf-strip-grid,
-  .table-grid,
+  .table-layout {
+    gap: 20px;
+  }
+  /* Potion Paris mobile order: ingredient selector tiles ABOVE the active detail card */
+  .table-layout > div:last-child {
+    order: -1;
+  }
+  .perfumer-table {
+    padding: 56px 0;
+  }
+  .table-header {
+    margin-bottom: 24px;
+  }
+  .table-header p:not(.eyebrow) {
+    font-size: 16px;
+    margin-top: 8px;
+  }
+  .table-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .table-tile {
+    padding: 12px 10px;
+    gap: 6px;
+  }
+  .table-tile-roman {
+    font-size: 8.5px;
+    letter-spacing: 0.14em;
+  }
+  .table-tile img {
+    height: 54px;
+  }
+  .table-tile h4 {
+    font-size: 17px;
+  }
+  .table-tile p {
+    display: none;
+  }
+  .table-finder-nudge {
+    margin-top: 12px;
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+  .table-active-inner {
+    padding: 20px 18px;
+  }
+  .table-note-stage {
+    height: 156px;
+    margin: 4px 0 14px;
+  }
+  .table-note-stage img {
+    max-height: 142px;
+  }
+  .table-active-inner h3 {
+    font-size: 30px;
+  }
+  .table-active-tagline {
+    font-size: 15px;
+    margin-bottom: 14px;
+  }
+  .table-phase-desc {
+    font-size: 15px;
+    min-height: 44px;
+    margin-bottom: 18px;
+  }
+  .table-creature-accent {
+    width: 44px;
+    height: 44px;
+  }
   .finder-grid,
   .lookbook-grid,
   .pdp-lookbook-grid,

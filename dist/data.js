@@ -51,13 +51,14 @@ window.SHEBA_ARCHIVE = {
   ],
   banners: {
     heroWide: 'assets/brand/banners/sheba-hero-wide.jpg',
-    shelfWide: 'assets/brand/banners/sheba-shelf-wide.jpg',
+    shelfWide: 'assets/brand/banners/sheba-shelf-wide.jpg?v=2',
     heroPortrait: 'assets/brand/banners/sheba-hero-portrait.jpg',
     heroPortraitAlt: 'assets/brand/banners/sheba-hero-portrait-alt.jpg',
   },
   fragrances: [
     {
       slug: 'intrigue-pink',
+      shelfMobile: 'assets/products/intrigue-pink/images/intrigue-pink-shelf-mobile.jpg',
       handle: 'intrigue-pink',
       sku: 'SHB-EDP-100-INT',
       collection: 'signature-collection',
@@ -256,6 +257,11 @@ window.SHEBA_ARCHIVE = {
         { title: 'Intrigue at Golden Hour', src: 'assets/products/intrigue-pink/images/intrigue-pink-campaign-07.jpg' },
         { title: 'Golden Hour Palace Reverie', src: 'assets/products/intrigue-pink/images/intrigue-pink-campaign-08.jpg' },
       ],
+      carouselVideo: {
+        desktop: 'assets/products/intrigue-pink/media/intrigue-pink-curiosity-desktop.mp4',
+        mobile: 'assets/products/intrigue-pink/media/intrigue-pink-curiosity-mobile.mp4',
+        poster: 'assets/products/intrigue-pink/images/intrigue-pink-campaign-01.jpg',
+      },
       films: [
         {
           title: 'Chapter I — Intrigue Campaign Film',
@@ -266,6 +272,7 @@ window.SHEBA_ARCHIVE = {
     },
     {
       slug: 'dynasty-green',
+      shelfMobile: 'assets/products/dynasty-green/images/dynasty-green-shelf-mobile.jpg',
       handle: 'dynasty-green',
       sku: 'SHB-EDP-100-DYN',
       collection: 'signature-collection',
@@ -449,6 +456,7 @@ window.SHEBA_ARCHIVE = {
     },
     {
       slug: 'intense-gold',
+      shelfMobile: 'assets/products/intense-gold/images/intense-gold-shelf-mobile.jpg',
       handle: 'intense-gold',
       sku: 'SHB-EDP-100-INS',
       collection: 'signature-collection',
@@ -638,6 +646,7 @@ window.SHEBA_ARCHIVE = {
     },
     {
       slug: 'enigma-peach',
+      shelfMobile: 'assets/products/enigma-peach/images/enigma-peach-shelf-mobile.jpg',
       handle: 'enigma-peach',
       sku: 'SHB-EDP-100-ENG',
       collection: 'signature-collection',

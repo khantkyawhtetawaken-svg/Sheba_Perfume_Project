@@ -93,13 +93,40 @@
     });
   }
 
+  const mobileVideoMQ = window.matchMedia('(max-width: 860px)');
+
   function renderCarousel(idx) {
     carouselIdx = idx;
     const f = fragrances[idx];
     const img = $('#carousel-img');
-    if (img) {
-      img.src = f.visuals[0].src;
-      img.alt = `Sheba ${f.name} — ${f.worldTitle}`;
+    const vid = $('#carousel-video');
+    if (vid && f.carouselVideo) {
+      const targetSrc = mobileVideoMQ.matches ? f.carouselVideo.mobile : f.carouselVideo.desktop;
+      vid.poster = f.carouselVideo.poster || f.visuals[0].src;
+      if (vid.dataset.currentSrc !== targetSrc) {
+        vid.dataset.currentSrc = targetSrc;
+        vid.src = targetSrc;
+        vid.load();
+      }
+      vid.hidden = false;
+      vid.style.display = 'block';
+      if (img) {
+        img.hidden = true;
+        img.style.display = 'none';
+      }
+      vid.play().catch(() => {});
+    } else {
+      if (vid) {
+        vid.pause();
+        vid.hidden = true;
+        vid.style.display = 'none';
+      }
+      if (img) {
+        img.hidden = false;
+        img.style.display = 'block';
+        img.src = f.visuals[0].src;
+        img.alt = `Sheba ${f.name} — ${f.worldTitle}`;
+      }
     }
     $('#carousel-caption').textContent = f.storyQuote || f.worldCaption;
     $('#carousel-counter').textContent = `${f.index} / 0${fragrances.length}`;
@@ -123,7 +150,42 @@
     carouselTabEls.forEach((b, i) => b.setAttribute('aria-selected', String(i === idx)));
   }
 
-  if (tabsWrap) renderCarousel(0);
+  if (tabsWrap) {
+    renderCarousel(0);
+    mobileVideoMQ.addEventListener('change', () => renderCarousel(carouselIdx));
+
+    // Touch swipe support (left/right) on the Follow Your Fascination stage
+    const stage = $('.carousel-stage');
+    if (stage) {
+      let touchStartX = 0;
+      let touchStartY = 0;
+      stage.addEventListener(
+        'touchstart',
+        (e) => {
+          if (e.touches.length !== 1) return;
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        },
+        { passive: true }
+      );
+      stage.addEventListener(
+        'touchend',
+        (e) => {
+          if (!e.changedTouches.length) return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          const dy = e.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) >= 42 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+            const nextIdx =
+              dx < 0
+                ? (carouselIdx + 1) % fragrances.length
+                : (carouselIdx - 1 + fragrances.length) % fragrances.length;
+            renderCarousel(nextIdx);
+          }
+        },
+        { passive: true }
+      );
+    }
+  }
 
   // Part B: 4-Column Aligned Shelf Strip
   const shelfGrid = $('#shelf-strip-grid');
@@ -133,17 +195,22 @@
       a.className = 'shelf-link';
       a.href = archive.productUrl(f);
       a.innerHTML = `
-        <div class="shelf-link-top">
-          <div>
-            <span class="shelf-link-roman">${f.roman}</span>
-            <span class="shelf-link-title">${f.name}</span>
-          </div>
-          <span aria-hidden="true">↗</span>
+        <div class="shelf-link-media">
+          <img src="${f.shelfMobile || f.gallery[0].src}" alt="Sheba ${f.name} crystal flacon" loading="lazy">
         </div>
-        <span class="shelf-link-notes">${f.shortNotes}</span>
-        <div class="shelf-link-foot">
-          <span class="shelf-link-price"><span data-price-aed="${f.priceAED}">${archive.formatPrice(f.priceAED)}</span> <small>100ml</small></span>
-          <span class="shelf-link-status">${f.status}</span>
+        <div class="shelf-link-body">
+          <div class="shelf-link-top">
+            <div>
+              <span class="shelf-link-roman">${f.roman}</span>
+              <span class="shelf-link-title">${f.name}</span>
+            </div>
+            <span aria-hidden="true">↗</span>
+          </div>
+          <span class="shelf-link-notes">${f.shortNotes}</span>
+          <div class="shelf-link-foot">
+            <span class="shelf-link-price"><span data-price-aed="${f.priceAED}">${archive.formatPrice(f.priceAED)}</span> <small>100ml</small></span>
+            <span class="shelf-link-status">${f.status}</span>
+          </div>
         </div>
       `;
       shelfGrid.append(a);
@@ -172,7 +239,10 @@
       tile.addEventListener('click', () => {
         tableFragIdx = i;
         tableActIdx = 0;
-        renderPerfumerTable();
+        tile.classList.remove('is-clicked');
+        void tile.offsetWidth;
+        tile.classList.add('is-clicked');
+        renderPerfumerTable(true);
       });
       tableGrid.append(tile);
       tableTileEls.push(tile);
@@ -187,7 +257,14 @@
     btn.textContent = saved ? 'Saved in favourites ✓' : 'Save to favourites';
   }
 
-  function renderPerfumerTable() {
+  function triggerAnim(el, cls) {
+    if (!el) return;
+    el.classList.remove(cls);
+    void el.offsetWidth;
+    el.classList.add(cls);
+  }
+
+  function renderPerfumerTable(animate = false) {
     const f = fragrances[tableFragIdx];
     const act = f.acts[tableActIdx];
     $('#table-chapter').textContent = `CHAPTER ${f.roman} · ${archive.formatPrice(f.priceAED)} · ${f.status.toUpperCase()}`;
@@ -199,11 +276,24 @@
     noteImg.src = act.image;
     noteImg.alt = act.imageAlt;
 
-    $('#table-name').textContent = f.name;
-    $('#table-tag').textContent = f.tag;
-    $('#table-phase-notes').textContent = `${act.roman} · ${act.title.toUpperCase()} — ${act.notes}`;
-    $('#table-phase-desc').textContent = act.detail;
+    const nameEl = $('#table-name');
+    const tagEl = $('#table-tag');
+    const notesEl = $('#table-phase-notes');
+    const descEl = $('#table-phase-desc');
+
+    nameEl.textContent = f.name;
+    tagEl.textContent = f.tag;
+    notesEl.textContent = `${act.roman} · ${act.title.toUpperCase()} — ${act.notes}`;
+    descEl.textContent = act.detail;
     $('#table-explore-link').href = archive.productUrl(f);
+
+    if (animate) {
+      triggerAnim(noteImg, 'is-animating-note');
+      triggerAnim(creature, 'is-animating-note');
+      triggerAnim(nameEl, 'is-animating-text');
+      triggerAnim(notesEl, 'is-animating-text');
+      triggerAnim(descEl, 'is-animating-text');
+    }
 
     const phaseTabs = $('#table-phase-tabs');
     phaseTabs.replaceChildren();
@@ -216,7 +306,7 @@
       b.textContent = a.title;
       b.addEventListener('click', () => {
         tableActIdx = idx;
-        renderPerfumerTable();
+        renderPerfumerTable(true);
       });
       phaseTabs.append(b);
     });
