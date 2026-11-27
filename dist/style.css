@@ -2993,10 +2993,10 @@ em,
 
 .pdp-vertical-label {
   position: absolute;
-  right: 22px;
+  right: 20px;
   top: 50%;
-  transform: translateY(-50%) rotate(90deg);
-  transform-origin: center;
+  transform: translateY(-50%);
+  writing-mode: vertical-rl;
   font-family: var(--sans);
   font-size: 10px;
   font-weight: 600;
@@ -3005,6 +3005,8 @@ em,
   color: var(--gold-soft);
   white-space: nowrap;
   z-index: 2;
+  opacity: 0.85;
+  pointer-events: none;
 }
 
 .pdp-world-overlay {
@@ -4664,7 +4666,8 @@ em,
     width: 56px;
     height: 56px;
   }
-  .sticky-left-tab {
+  .sticky-left-tab,
+  .pdp-vertical-label {
     display: none;
   }
 }
