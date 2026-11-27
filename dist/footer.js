@@ -506,7 +506,9 @@
 
         <div class="footer-directory">
           <div class="footer-brand">
-            <a class="logo" href="index.html" aria-label="Sheba home">SHEBA<span>A SCENT BEYOND TIME</span></a>
+            <a class="logo footer-logo" href="index.html" aria-label="Sheba home">
+              <img class="footer-logo-img" src="assets/brand/logos/sheba-logo-gold.png" alt="SHEBA — A Scent Beyond Time">
+            </a>
             <p>Where Every Fragrance Holds a Secret. Four worlds, each expressed through its own muse, emblem, palace and crystal flacon.</p>
             <span class="footer-edition-badge">MAISON SHEBA · 100ML EAU DE PARFUM</span>
           </div>
@@ -535,7 +537,7 @@
 
         <div class="footer-concierge">
           <div class="footer-concierge-copy">
-            <span class="concierge-star" aria-hidden="true">✦</span>
+            <img class="concierge-emblem" src="assets/brand/logos/sheba-emblem-gold.png" alt="" aria-hidden="true">
             <div>
               <h3>Where would you rather <em>disappear?</em></h3>
               <p>Choose the palace, garden, river or candlelit salon that calls to you.</p>

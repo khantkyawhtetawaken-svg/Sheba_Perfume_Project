@@ -379,15 +379,55 @@ em,
 }
 
 .logo {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   text-align: center;
   font-family: var(--serif);
   font-size: 36px;
   font-weight: 500;
   line-height: 0.94;
   letter-spacing: 0.22em;
-  padding-left: 0.22em;
   color: var(--gold-soft);
+}
+
+.logo-img {
+  height: 54px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.logo:hover .logo-img {
+  opacity: 0.92;
+}
+
+.footer-logo {
+  justify-content: flex-start;
+  margin-bottom: 14px;
+}
+
+.footer-logo-img {
+  height: 68px;
+  width: auto;
+  display: block;
+  object-fit: contain;
+}
+
+.concierge-emblem {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.floating-launcher-emblem {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+  pointer-events: none;
 }
 
 .logo span {
@@ -4268,6 +4308,9 @@ em,
     justify-self: center;
     font-size: 30px;
   }
+  .logo-img {
+    height: 46px;
+  }
   .header-nav-left,
   .header-nav-right a,
   .pp-loc--header {
@@ -4650,6 +4693,13 @@ em,
     font-size: 22px;
     letter-spacing: 0.18em;
     padding-left: 0.18em;
+  }
+  .logo-img {
+    height: 40px;
+  }
+  .floating-launcher-emblem {
+    width: 19px;
+    height: 19px;
   }
   .logo span {
     font-size: 6.5px;
