@@ -29,7 +29,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=22">
 </head>
 <body id="page-top">
   <a class="skip" href="#worlds">Skip to the collection</a>
@@ -185,52 +185,84 @@
       </div>
     </section>
 
-    <!-- 5. THE PERFUMER'S TABLE (Potion Paris Warm Parchment #F4EDE2 Interactive Explorer with 03 - supporting elements) -->
-    <section class="perfumer-table on-parchment" id="table" aria-labelledby="table-title">
-      <div class="container">
-        <div class="table-header">
-          <p class="eyebrow">THE PERFUMER’S TABLE · SUPPORTING ELEMENTS</p>
-          <h2 id="table-title">A matter of <em>instinct.</em></h2>
-          <p>Explore the sculptural ingredients and three-act olfactory evolution of each Sheba composition.</p>
+    <!-- 5. THE PERFUMER'S TABLE (Potion Paris Secret Garden Scroll-Driven Reveal + Warm Parchment Explorer) -->
+    <div class="garden-track" id="garden-track">
+      <section class="perfumer-table on-parchment garden-stage" id="table" aria-labelledby="table-title">
+        <!-- Sunlit Golden-Green Garden Backdrop -->
+        <div class="garden-bokeh" aria-hidden="true"></div>
+
+        <!-- Scroll-Driven Botanical Curtain (pointer-events: none so UI stays 100% clickable) -->
+        <div class="garden-canopy" aria-hidden="true">
+          <div class="garden-veil"></div>
+
+          <!-- Left Botanical Wing -->
+          <div class="garden-wing garden-wing--left">
+            <img class="garden-el garden-branches-left" src="assets/brand/garden/garden-branches-left.png" alt="" loading="lazy">
+            <img class="garden-el garden-hummingbird" src="assets/brand/garden/garden-hummingbird.png" alt="" loading="lazy">
+            <img class="garden-el garden-driftwood-left" src="assets/brand/garden/garden-driftwood-left.png" alt="" loading="lazy">
+            <img class="garden-el garden-pineapple-left" src="assets/brand/garden/garden-pineapple-left.png" alt="" loading="lazy">
+          </div>
+
+          <!-- Right Botanical Wing -->
+          <div class="garden-wing garden-wing--right">
+            <img class="garden-el garden-foliage-right" src="assets/brand/garden/garden-foliage-right.png" alt="" loading="lazy">
+            <img class="garden-el garden-jasmine-right" src="assets/brand/garden/garden-jasmine-right.png" alt="" loading="lazy">
+            <img class="garden-el garden-butterfly" src="assets/brand/garden/garden-butterfly.png" alt="" loading="lazy">
+            <img class="garden-el garden-citrus-right" src="assets/brand/garden/garden-citrus-right.png" alt="" loading="lazy">
+            <img class="garden-el garden-incense-right" src="assets/brand/garden/garden-incense-right.png" alt="" loading="lazy">
+          </div>
         </div>
 
-        <div class="table-layout">
-          <div class="table-active-card">
-            <div class="table-active-inner">
-              <div class="table-active-top">
-                <span class="table-chapter-pill" id="table-chapter">CHAPTER I · INTRIGUE PINK</span>
-                <img class="table-creature-accent" id="table-creature" src="" alt="" loading="lazy">
-              </div>
-
-              <div class="table-note-stage">
-                <img id="table-note-img" src="" alt="">
-              </div>
-
-              <h3 id="table-name"></h3>
-              <p class="table-active-tagline" id="table-tag"></p>
-
-              <div class="table-phase-tabs" id="table-phase-tabs" role="tablist" aria-label="Fragrance progression"></div>
-
-              <p class="table-phase-notes" id="table-phase-notes"></p>
-              <p class="table-phase-desc" id="table-phase-desc"></p>
-
-              <div class="table-active-actions">
-                <a class="btn btn-dark" id="table-explore-link" href="#">EXPLORE THE FRAGRANCE ↗</a>
-                <button class="text-link-dark" id="table-save-btn" type="button">Save to favourites</button>
-              </div>
+        <div class="container garden-ui">
+          <div class="table-header">
+            <p class="eyebrow">THE PERFUMER’S TABLE · SUPPORTING ELEMENTS</p>
+            <h2 id="table-title">A matter of <em>instinct.</em></h2>
+            <p>Explore the sculptural ingredients and three-act olfactory evolution of each Sheba composition.</p>
+            <div class="garden-prompt" id="garden-prompt">
+              <span class="garden-ornament" aria-hidden="true">✦</span>
+              <button class="garden-step-btn" id="garden-step-btn" type="button">Step inside ↓</button>
+              <span class="garden-scroll-hint">Scroll to part the garden</span>
             </div>
           </div>
 
-          <div>
-            <div class="table-grid" id="table-grid" role="group" aria-label="Select a fragrance from the perfumer's table"></div>
-            <div class="table-finder-nudge">
-              <span>Not sure which chapter calls to you?</span>
-              <a class="text-link-dark" href="#finder">Find my world →</a>
+          <div class="table-layout">
+            <div class="table-active-card">
+              <div class="table-active-inner">
+                <div class="table-active-top">
+                  <span class="table-chapter-pill" id="table-chapter">CHAPTER I · INTRIGUE PINK</span>
+                  <img class="table-creature-accent" id="table-creature" src="" alt="" loading="lazy">
+                </div>
+
+                <div class="table-note-stage">
+                  <img id="table-note-img" src="" alt="">
+                </div>
+
+                <h3 id="table-name"></h3>
+                <p class="table-active-tagline" id="table-tag"></p>
+
+                <div class="table-phase-tabs" id="table-phase-tabs" role="tablist" aria-label="Fragrance progression"></div>
+
+                <p class="table-phase-notes" id="table-phase-notes"></p>
+                <p class="table-phase-desc" id="table-phase-desc"></p>
+
+                <div class="table-active-actions">
+                  <a class="btn btn-dark" id="table-explore-link" href="#">EXPLORE THE FRAGRANCE ↗</a>
+                  <button class="text-link-dark" id="table-save-btn" type="button">Save to favourites</button>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="table-grid" id="table-grid" role="group" aria-label="Select a fragrance from the perfumer's table"></div>
+              <div class="table-finder-nudge">
+                <span>Not sure which chapter calls to you?</span>
+                <a class="text-link-dark" href="#finder">Find my world →</a>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
 
     <!-- 6. MUSES & EMBLEMS CHRONICLE (Potion Paris #story 50/50 Split with 01 - character & 02 - symbol) -->
     <section class="chronicle-band" id="muses" aria-labelledby="muses-title">
@@ -418,6 +450,6 @@
 
   <script src="data.js?v=14" defer></script>
   <script src="footer.js?v=19" defer></script>
-  <script src="app.js?v=15" defer></script>
+  <script src="app.js?v=22" defer></script>
 </body>
 </html>

@@ -326,6 +326,97 @@
   if (tableGrid) renderPerfumerTable();
 
   // =========================================================================
+  // 3B. SECRET GARDEN SCROLL-DRIVEN BOTANICAL REVEAL (#garden-track / #table)
+  // =========================================================================
+  const gardenTrack = $('#garden-track');
+  const gardenStage = $('#table');
+  const gardenStepBtn = $('#garden-step-btn');
+
+  if (gardenTrack && gardenStage) {
+    const reducedMotionMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const compactMQ = window.matchMedia('(max-width: 1120px)');
+    let forceOpen = false;
+    let rafId = 0;
+
+    function clamp01(v) {
+      return v < 0 ? 0 : v > 1 ? 1 : v;
+    }
+
+    function easeOutCubic(t) {
+      return 1 - Math.pow(1 - t, 3);
+    }
+
+    function updateGardenScroll() {
+      rafId = 0;
+      if (reducedMotionMQ.matches || forceOpen) {
+        gardenStage.style.setProperty('--garden-open', '1');
+        gardenStage.dataset.gardenOpen = 'true';
+        return;
+      }
+
+      const rect = gardenTrack.getBoundingClientRect();
+      const vh = window.innerHeight || 800;
+      let raw = 0;
+
+      if (compactMQ.matches) {
+        // Mobile / tablet: smoothly open as section enters viewport
+        raw = clamp01((vh * 0.88 - rect.top) / (vh * 0.58));
+      } else {
+        // Desktop sticky track: 0 at arrival, smoothly parts to 1 across first 65% of sticky travel
+        const headerH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 82;
+        const travel = Math.max(1, rect.height - (vh - headerH));
+        const scrolled = headerH - rect.top;
+        // Start parting gently as the section nears the top, completing cleanly while pinned
+        raw = clamp01((scrolled + vh * 0.14) / (travel * 0.72 + vh * 0.14));
+      }
+
+      const eased = easeOutCubic(raw);
+      gardenStage.style.setProperty('--garden-open', eased.toFixed(4));
+      if (eased >= 0.72) {
+        gardenStage.dataset.gardenOpen = 'true';
+      } else {
+        delete gardenStage.dataset.gardenOpen;
+      }
+    }
+
+    function scheduleGardenUpdate() {
+      if (!rafId) rafId = requestAnimationFrame(updateGardenScroll);
+    }
+
+    window.addEventListener('scroll', scheduleGardenUpdate, { passive: true });
+    window.addEventListener('resize', scheduleGardenUpdate, { passive: true });
+    reducedMotionMQ.addEventListener('change', scheduleGardenUpdate);
+
+    if (gardenStepBtn) {
+      gardenStepBtn.addEventListener('click', () => {
+        if (compactMQ.matches) {
+          forceOpen = true;
+          updateGardenScroll();
+          return;
+        }
+        const rect = gardenTrack.getBoundingClientRect();
+        const headerH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--header-h')) || 82;
+        const travel = Math.max(0, rect.height - ((window.innerHeight || 800) - headerH));
+        const targetY = window.scrollY + rect.top - headerH + travel * 0.75;
+        window.scrollTo({ top: targetY, behavior: 'smooth' });
+      });
+    }
+
+    // If user clicks any fragrance tile or tab while partially closed, open immediately
+    gardenStage.addEventListener('click', (e) => {
+      if (e.target.closest('.table-tile, .table-phase-tab')) {
+        const cur = parseFloat(gardenStage.style.getPropertyValue('--garden-open') || '0');
+        if (cur < 0.85) {
+          forceOpen = true;
+          updateGardenScroll();
+        }
+      }
+    });
+
+    updateGardenScroll();
+  }
+
+  // =========================================================================
   // 4. MUSES & EMBLEMS CHRONICLE (01 - character & 02 - symbol)
   // =========================================================================
   let museIdx = 0;
