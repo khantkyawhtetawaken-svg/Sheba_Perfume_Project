@@ -379,32 +379,22 @@ em,
 }
 
 .logo {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  display: inline-block;
   text-align: center;
   font-family: var(--serif);
   font-size: 36px;
   font-weight: 500;
   line-height: 0.94;
   letter-spacing: 0.22em;
+  padding-left: 0.22em;
   color: var(--gold-soft);
 }
 
-.logo-img {
-  height: 54px;
-  width: auto;
-  display: block;
-  object-fit: contain;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-}
-
-.logo:hover .logo-img {
-  opacity: 0.92;
-}
-
 .footer-logo {
+  display: inline-flex;
+  align-items: center;
   justify-content: flex-start;
+  padding-left: 0;
   margin-bottom: 14px;
 }
 
