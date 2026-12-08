@@ -25,11 +25,11 @@
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/brand/favicon/favicon-16x16.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/brand/favicon/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <meta name="theme-color" content="#3b0e1e">
+  <meta name="theme-color" content="#261123">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=21">
+  <link rel="stylesheet" href="style.css?v=26">
 </head>
 <body id="page-top">
   <a class="skip" href="#product">Skip to fragrance details</a>
@@ -47,7 +47,7 @@
       <a href="#world">The World</a>
       <a href="#scent">Three Acts</a>
     </nav>
-    <a class="logo" href="index.html" aria-label="Sheba home">SHEBA<span>A SCENT BEYOND TIME</span></a>
+    <a class="logo" href="index.html" aria-label="Sheba home">SHEBA</a>
     <nav class="header-nav header-nav-right" aria-label="Chapter sections">
       <a href="#story">Chronicle</a>
       <a href="#object">The Object</a>
@@ -103,7 +103,7 @@
 
           <div class="pdp-primary-bar">
             <button class="btn btn-gold btn-full" id="pdp-notify-btn" type="button">
-              <span id="pdp-notify-left">INTRIGUE PINK · 100ML · SOLD OUT</span>
+              <span id="pdp-notify-left">INTRIGUE · 100ML · SOLD OUT</span>
               <span id="pdp-notify-right">NOTIFY ME · AED 489</span>
             </button>
             <button class="btn btn-outline-gold btn-full" id="pdp-save-btn" type="button">
@@ -178,22 +178,24 @@
       </div>
     </section>
 
-    <!-- 3. WORLD ARCHITECTURE & 5-ROOM EXPLORER (04 - environment) -->
+    <!-- 3. WORLD ARCHITECTURE & STORY FILM EXPLORER -->
     <section class="pdp-world-section" id="world" aria-labelledby="pdp-world-title">
       <div class="pdp-world-hero">
         <img id="pdp-world-img" src="" alt="" loading="lazy">
+        <video id="pdp-world-video" autoplay muted loop playsinline preload="metadata" hidden></video>
         <div class="pdp-world-scrim" aria-hidden="true"></div>
         <span class="pdp-vertical-label" id="pdp-vertical-label">THE SHEBA ARCHIVE · CHAPTER I</span>
+        <button class="pdp-world-sound-btn" id="pdp-world-sound-btn" type="button" hidden aria-label="Toggle video sound">🔇 SOUND OFF</button>
         <div class="pdp-world-overlay">
           <div class="pdp-world-overlay-inner">
-            <p class="eyebrow" id="pdp-world-eyebrow">04 ENVIRONMENTS · ARCHITECTURAL STUDY</p>
+            <p class="eyebrow" id="pdp-world-eyebrow">STORY FILM &amp; ARCHITECTURAL STUDY</p>
             <h2 id="pdp-world-title"></h2>
             <p id="pdp-world-story"></p>
           </div>
         </div>
       </div>
       <div class="pdp-rooms-bar">
-        <div class="pdp-rooms-grid" id="pdp-rooms-grid" role="tablist" aria-label="Select architectural view"></div>
+        <div class="pdp-rooms-grid" id="pdp-rooms-grid" role="tablist" aria-label="Select story film or architectural view"></div>
       </div>
     </section>
 
@@ -265,7 +267,6 @@
               <img id="pdp-muse-img" src="" alt="" loading="lazy">
               <div class="pdp-character-toggle" role="group" aria-label="Switch muse view">
                 <button type="button" id="btn-view-portrait" aria-pressed="true">Portrait</button>
-                <button type="button" id="btn-view-sheet" aria-pressed="false">Character Sheet</button>
                 <button type="button" id="btn-view-emblem-scene" aria-pressed="false">Emblem Scene</button>
               </div>
             </div>
@@ -370,23 +371,7 @@
       </div>
     </section>
 
-    <!-- 7. CAMPAIGN FILM THEATER (18 - promos / 03 - promo) -->
-    <section class="pdp-film-section" id="film" hidden aria-labelledby="pdp-film-title">
-      <div class="container">
-        <div class="section-header-left">
-          <div>
-            <p class="eyebrow">18 PROMOS · MOVING PORTRAIT</p>
-            <h2 id="pdp-film-title">The campaign <em>film.</em></h2>
-          </div>
-          <div class="pdp-film-switcher" id="pdp-film-switcher"></div>
-        </div>
-        <div class="pdp-film-frame">
-          <video id="pdp-film-video" controls playsinline preload="none"></video>
-        </div>
-      </div>
-    </section>
-
-    <!-- 8. EDITORIAL VISUAL LOOKBOOK (05 - visuals on Warm Parchment) -->
+    <!-- 7. EDITORIAL VISUAL LOOKBOOK (05 - visuals on Warm Parchment) -->
     <section class="pdp-lookbook-section on-parchment" id="lookbook" aria-labelledby="pdp-lookbook-title">
       <div class="container">
         <div class="section-header-left">
@@ -444,33 +429,12 @@
         <div class="pdp-more-grid" id="pdp-more-grid"></div>
       </div>
     </section>
-
-    <!-- 11. CLOSING WARM PARCHMENT CHAPTER BAND (Potion Paris #closing) -->
-    <section class="pdp-closing-band on-parchment" id="closing">
-      <div class="pdp-closing-photo">
-        <img id="pdp-closing-img" src="" alt="" loading="lazy">
-      </div>
-      <div class="pdp-closing-box">
-        <p class="eyebrow" id="pdp-closing-eyebrow">CHAPTER I · SHEBA</p>
-        <h2 id="pdp-closing-title">A world to <em>remember.</em></h2>
-        <p id="pdp-closing-copy"></p>
-        <div class="pdp-closing-divider" aria-hidden="true"></div>
-        <div class="pdp-closing-price-row">
-          <span class="pdp-closing-price" id="pdp-closing-price" data-price-aed="489">AED 489</span>
-          <span class="eyebrow" id="pdp-closing-status" style="margin-bottom:0">100ML EAU DE PARFUM · SOLD OUT</span>
-        </div>
-        <div class="pdp-closing-actions">
-          <button class="btn btn-dark" id="pdp-closing-notify" type="button">NOTIFY ME ON RESTOCK · AED 489 →</button>
-          <button class="btn btn-outline-dark" id="pdp-closing-save" type="button">SAVE TO FAVOURITES ♥</button>
-        </div>
-      </div>
-    </section>
   </main>
 
   <section id="fragrance-missing" class="container" style="padding:120px 0;text-align:center" hidden>
     <p class="eyebrow">MAISON SHEBA</p>
     <h1>This fragrance could not be <em>found.</em></h1>
-    <p style="margin:20px 0 32px;color:var(--muted-dark)">Return to the collection to explore Intrigue Pink, Dynasty Green, Intense Gold, or Enigma Peach.</p>
+    <p style="margin:20px 0 32px;color:var(--muted-dark)">Return to the collection to explore Intrigue, Dynasty, Intense, or Enigma.</p>
     <a class="btn btn-gold" href="index.html#worlds">EXPLORE THE COLLECTION →</a>
   </section>
 
@@ -502,8 +466,8 @@
 
   <footer class="site-footer" aria-label="Site footer"></footer>
 
-  <script src="data.js?v=10" defer></script>
-  <script src="footer.js?v=19" defer></script>
-  <script src="product.js?v=7" defer></script>
+  <script src="data.js?v=16" defer></script>
+  <script src="footer.js?v=20" defer></script>
+  <script src="product.js?v=8" defer></script>
 </body>
 </html>

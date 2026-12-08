@@ -5,9 +5,9 @@
   const announcementEl = document.querySelector('.announcement-text');
   if (announcementEl) {
     const lines = [
-      'MAISON SHEBA · LUXURY EAU DE PARFUM 100ML · WHERE EVERY FRAGRANCE HOLDS A SECRET',
-      'INTRIGUE PINK · DYNASTY GREEN · INTENSE GOLD · ENIGMA PEACH · CURRENTLY SOLD OUT',
-      'SELECT YOUR PREFERRED CURRENCY IN THE HEADER OR FOOTER · BASE PRICE AED 489',
+      'MAISON SHEBA · HAUTE PARFUMERIE · WHERE EVERY FRAGRANCE HOLDS A SECRET',
+      'INTRIGUE · DYNASTY · INTENSE · ENIGMA · THE SIGNATURE COLLECTION',
+      'PRIVATE RESTOCK INVITATIONS · JOIN THE MAISON ARCHIVE',
     ];
     let idx = 0;
     setInterval(() => {
@@ -482,55 +482,37 @@
     }
   });
 
-  // Global Footer (Potion Paris editorial layout with real Currency Selector)
+  // Global Footer (Streamlined Luxury Directory + Currency Selector)
   const footer = document.querySelector('.site-footer');
   if (footer) {
     footer.innerHTML = `
       <div class="footer-inner">
-        <div class="footer-intro">
-          <div>
-            <p class="eyebrow">LETTERS FROM THE MAISON</p>
-            <h2>Stay <em>enchanted.</em></h2>
-            <p>Priority restock invitations, new releases and stories from Maison Sheba.</p>
-          </div>
-          <form class="footer-signup">
-            <label for="footer-email">YOUR EMAIL ADDRESS</label>
-            <div class="footer-signup-fields">
-              <input id="footer-email" type="email" autocomplete="email" placeholder="Enter your email address" aria-describedby="footer-signup-note" required>
-              <button class="btn btn-gold" type="submit">SUBSCRIBE →</button>
-            </div>
-            <p id="footer-signup-note">Receive private restock alerts and Maison Sheba updates.</p>
-            <p class="footer-signup-status" role="status"></p>
-          </form>
-        </div>
-
         <div class="footer-directory">
           <div class="footer-brand">
             <a class="logo footer-logo" href="index.html" aria-label="Sheba home">
               <img class="footer-logo-img" src="assets/brand/logos/sheba-logo-gold.png" alt="SHEBA — A Scent Beyond Time">
             </a>
-            <p>Where Every Fragrance Holds a Secret. Four worlds, each expressed through its own muse, emblem, palace and crystal flacon.</p>
+            <p>Where Every Fragrance Holds a Secret. Four crystal flacons born from Arabian legend.</p>
             <span class="footer-edition-badge">MAISON SHEBA · 100ML EAU DE PARFUM</span>
           </div>
           <nav aria-label="The Fragrances">
             <h3>THE FRAGRANCES</h3>
-            <a href="product.html?fragrance=intrigue-pink">I. Intrigue Pink ↗</a>
-            <a href="product.html?fragrance=dynasty-green">II. Dynasty Green ↗</a>
-            <a href="product.html?fragrance=intense-gold">III. Intense Gold ↗</a>
-            <a href="product.html?fragrance=enigma-peach">IV. Enigma Peach ↗</a>
+            <a href="product.html?fragrance=intrigue-pink">I. Intrigue ↗</a>
+            <a href="product.html?fragrance=dynasty-green">II. Dynasty ↗</a>
+            <a href="product.html?fragrance=intense-gold">III. Intense ↗</a>
+            <a href="product.html?fragrance=enigma-peach">IV. Enigma ↗</a>
           </nav>
           <nav aria-label="Explore Sheba">
             <h3>EXPLORE</h3>
             <a href="index.html#worlds">The four worlds</a>
-            <a href="index.html#collection">Signature collection</a>
-            <a href="index.html#table">The Perfumer’s Table</a>
+            <a href="index.html#collection">Follow your fascination</a>
+            <a href="index.html#table">The Perfumer’s Majlis</a>
             <a href="index.html#muses">Muses &amp; emblems</a>
             <a href="index.html#ritual">The unboxing ritual</a>
           </nav>
           <nav aria-label="The Maison">
             <h3>THE MAISON</h3>
             <a href="index.html#finder">Find your world</a>
-            <a href="index.html#lookbook">Campaign visuals &amp; films</a>
             <a href="index.html#page-top">Back to arrival</a>
           </nav>
         </div>
@@ -558,23 +540,7 @@
 
     buildCurrencyControl(footer.querySelector('#footer-currency-slot'), 'footer');
 
-    footer.querySelector('.footer-signup').addEventListener('submit', async (event) => {
-      event.preventDefault();
-      const form = event.currentTarget;
-      const statusEl = footer.querySelector('.footer-signup-status');
-      const email = footer.querySelector('#footer-email').value.trim();
-      const result = archive
-        ? await archive.submitLead({ type: 'newsletter', email })
-        : { ok: true };
-      if (!result.ok) {
-        statusEl.textContent = result.message;
-        return;
-      }
-      statusEl.textContent = 'Thank you for subscribing to Maison Sheba.';
-      form.reset();
-    });
-
-    // Tuck floating controls out of the way when the footer enters view
+    // Tuck floating controls out of the way when the footer enters view (keeps bottom-left invite badge visible)
     if ('IntersectionObserver' in window) {
       const floatingEls = document.querySelectorAll('.floating-launcher, .sticky-left-tab');
       if (floatingEls.length) {
@@ -587,6 +553,124 @@
         );
         footerObs.observe(footer);
       }
+    }
+  }
+
+  // =========================================================================
+  // SCROLL-END PRIVATE INVITATION POPUP + PERSISTENT BOTTOM-LEFT BADGE
+  // =========================================================================
+  const INVITE_DISMISSED_KEY = 'sheba_invite_dismissed';
+  const INVITE_SUBSCRIBED_KEY = 'sheba_invite_subscribed';
+
+  const inviteDialog = document.createElement('dialog');
+  inviteDialog.id = 'sheba-invite-dialog';
+  inviteDialog.className = 'invite-dialog';
+  inviteDialog.setAttribute('aria-labelledby', 'invite-dialog-title');
+  inviteDialog.innerHTML = `
+    <button class="dialog-close" type="button" aria-label="Hide invitation">×</button>
+    <p class="eyebrow">MAISON SHEBA · PRIVATE ARCHIVE</p>
+    <h3 id="invite-dialog-title">Receive the next <em>release.</em></h3>
+    <p class="invite-copy">Enter your email for private restock invitations and new chapters from Maison Sheba.</p>
+    <form class="invite-form">
+      <label class="sr-only" for="invite-email">Email address</label>
+      <input id="invite-email" type="email" autocomplete="email" placeholder="Enter your email address" required>
+      <button class="btn btn-gold btn-full" type="submit">JOIN THE ARCHIVE →</button>
+      <p class="invite-status" role="status"></p>
+    </form>
+  `;
+  document.body.append(inviteDialog);
+
+  const inviteBadge = document.createElement('button');
+  inviteBadge.id = 'sheba-invite-badge';
+  inviteBadge.type = 'button';
+  inviteBadge.className = 'invite-floating-badge';
+  inviteBadge.setAttribute('aria-label', 'Open Maison Sheba private invitation signup');
+  inviteBadge.innerHTML = `<span class="invite-badge-star" aria-hidden="true">✦</span><span>PRIVATE INVITATION</span>`;
+  inviteBadge.hidden = true;
+  document.body.append(inviteBadge);
+
+  const isSubscribed = () => {
+    try {
+      return localStorage.getItem(INVITE_SUBSCRIBED_KEY) === '1';
+    } catch {
+      return false;
+    }
+  };
+
+  const wasDismissed = () => {
+    try {
+      return sessionStorage.getItem(INVITE_DISMISSED_KEY) === '1';
+    } catch {
+      return false;
+    }
+  };
+
+  function showInviteBadge() {
+    if (!isSubscribed()) inviteBadge.hidden = false;
+  }
+
+  function dismissInvite() {
+    if (inviteDialog.open) inviteDialog.close();
+    try {
+      sessionStorage.setItem(INVITE_DISMISSED_KEY, '1');
+    } catch {}
+    showInviteBadge();
+  }
+
+  inviteDialog.querySelector('.dialog-close').addEventListener('click', dismissInvite);
+  inviteDialog.addEventListener('click', (e) => {
+    if (e.target === inviteDialog) dismissInvite();
+  });
+  inviteDialog.addEventListener('cancel', (e) => {
+    e.preventDefault();
+    dismissInvite();
+  });
+
+  inviteBadge.addEventListener('click', () => {
+    inviteBadge.hidden = true;
+    inviteDialog.showModal();
+  });
+
+  inviteDialog.querySelector('.invite-form').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const statusEl = inviteDialog.querySelector('.invite-status');
+    const email = inviteDialog.querySelector('#invite-email').value.trim();
+    const result = archive ? await archive.submitLead({ type: 'newsletter', email }) : { ok: true };
+    if (!result.ok) {
+      statusEl.textContent = result.message;
+      return;
+    }
+    try {
+      localStorage.setItem(INVITE_SUBSCRIBED_KEY, '1');
+    } catch {}
+    statusEl.textContent = 'Welcome to Maison Sheba. Your invitation is reserved.';
+    form.reset();
+    inviteBadge.hidden = true;
+    setTimeout(() => {
+      if (inviteDialog.open) inviteDialog.close();
+    }, 1800);
+  });
+
+  if (!isSubscribed()) {
+    if (wasDismissed()) {
+      showInviteBadge();
+    } else if (footer && 'IntersectionObserver' in window) {
+      let triggered = false;
+      const inviteObs = new IntersectionObserver(
+        (entries) => {
+          if (triggered || !entries[0].isIntersecting) return;
+          triggered = true;
+          inviteObs.disconnect();
+          if (!document.querySelector('dialog[open]') && !isSubscribed() && !wasDismissed()) {
+            inviteDialog.showModal();
+          } else {
+            showInviteBadge();
+          }
+        },
+        { threshold: 0.15 }
+      );
+      inviteObs.observe(footer);
     }
   }
 

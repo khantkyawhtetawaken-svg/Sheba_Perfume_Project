@@ -38,13 +38,13 @@
   $('#pdp-val-worn').textContent = f.bestWorn.split('.')[0] + '.';
   $('#pdp-val-totem').textContent = f.totem.name;
 
-  // Bottom teaser card (links to Campaign Film if available, else World Architecture)
+  // Bottom teaser card (links to World & Story Film Explorer)
   const teaserCard = $('#pdp-teaser-card');
   if (f.films.length) {
-    teaserCard.href = '#film';
+    teaserCard.href = '#world';
     $('#pdp-teaser-thumb').src = f.films[0].poster;
     $('#pdp-teaser-thumb').alt = f.films[0].title;
-    $('#pdp-teaser-eyebrow').textContent = `CHAPTER ${f.roman} · CAMPAIGN FILM`;
+    $('#pdp-teaser-eyebrow').textContent = `CHAPTER ${f.roman} · STORY FILM & WORLD`;
     $('#pdp-teaser-title').textContent = `Watch ${f.name} in motion`;
   } else {
     teaserCard.href = '#world';
@@ -94,13 +94,6 @@
     $('#pdp-save-left').textContent = isSaved ? `${f.name.toUpperCase()} SAVED` : 'KEEP IN YOUR SELECTION';
     $('#pdp-save-right').textContent = isSaved ? 'SAVED IN FAVOURITES ✓' : 'SAVE TO FAVOURITES ♥';
 
-    const closingPrice = $('#pdp-closing-price');
-    if (closingPrice) {
-      closingPrice.dataset.priceAed = String(f.priceAED);
-      closingPrice.textContent = priceText;
-    }
-    $('#pdp-closing-notify').textContent = `NOTIFY ME ON RESTOCK · ${priceText} →`;
-    $('#pdp-closing-save').textContent = isSaved ? 'SAVED IN FAVOURITES ✓' : 'SAVE TO FAVOURITES ♥';
     $('#sticky-left-icon').textContent = '+';
     $('#sticky-left-text').textContent = `NOTIFY ME · ${priceText}`;
   }
@@ -110,9 +103,7 @@
     if (window.openShebaNotify) window.openShebaNotify(f);
   };
   $('#pdp-save-btn').addEventListener('click', toggleSave);
-  $('#pdp-closing-save').addEventListener('click', toggleSave);
   $('#pdp-notify-btn').addEventListener('click', openNotify);
-  $('#pdp-closing-notify').addEventListener('click', openNotify);
   $('#sticky-left-tab').addEventListener('click', openNotify);
   document.addEventListener('sheba:saved-changed', syncPriceAndActions);
   document.addEventListener('sheba:currency-changed', syncPriceAndActions);
@@ -138,35 +129,91 @@
   $('#pdp-manifesto-3').textContent = `${f.worldTitle.toUpperCase()} · MUSE ${f.muse.name.toUpperCase()}`;
 
   // =========================================================================
-  // 3. ARCHITECTURAL ENVIRONMENTS (04 - environment)
+  // 3. STORY FILM + ARCHITECTURAL ENVIRONMENTS (Video Slide 1 -> Rooms)
   // =========================================================================
   $('#pdp-vertical-label').textContent = `MAISON SHEBA · CHAPTER ${f.roman} · ${f.name.toUpperCase()}`;
   $('#pdp-world-title').innerHTML = `${f.worldTitle.replace(/(\S+)$/, '<em>$1.</em>')}`;
   $('#pdp-world-story').textContent = f.worldStory;
 
   const worldImg = $('#pdp-world-img');
+  const worldVid = $('#pdp-world-video');
+  const worldSoundBtn = $('#pdp-world-sound-btn');
   const roomsGrid = $('#pdp-rooms-grid');
   const roomBtns = [];
 
-  function selectRoom(idx) {
-    const room = f.environments[idx];
-    worldImg.src = room.src;
-    worldImg.alt = `${f.name} — ${room.title}`;
-    $('#pdp-world-eyebrow').textContent = `04 ENVIRONMENTS · VIEW 0${idx + 1} OF 0${f.environments.length} · ${room.title.toUpperCase()}`;
+  const worldSlides = [
+    ...f.films.map((film, idx) => ({
+      type: 'video',
+      label: f.films.length > 1 ? `STORY FILM ${idx === 0 ? 'I' : 'II'}` : 'STORY FILM',
+      title: f.films.length > 1 ? `Chapter Film ${idx === 0 ? 'I' : 'II'}` : `${f.name} Story Film`,
+      src: encodeURI(film.src),
+      poster: film.poster,
+    })),
+    ...f.environments.map((room, idx) => ({
+      type: 'image',
+      label: `ROOM 0${idx + 1}`,
+      title: room.title,
+      src: room.src,
+    })),
+  ];
+
+  function selectWorldSlide(idx) {
+    const slide = worldSlides[idx];
+    const total = String(worldSlides.length).padStart(2, '0');
+    const current = String(idx + 1).padStart(2, '0');
+
+    if (slide.type === 'video' && worldVid) {
+      if (worldVid.dataset.currentSrc !== slide.src) {
+        worldVid.dataset.currentSrc = slide.src;
+        worldVid.poster = slide.poster || f.environments[0].src;
+        worldVid.src = slide.src;
+        worldVid.load();
+      }
+      worldVid.hidden = false;
+      worldVid.style.display = 'block';
+      worldImg.hidden = true;
+      worldImg.style.display = 'none';
+      if (worldSoundBtn) {
+        worldSoundBtn.hidden = false;
+        worldSoundBtn.textContent = worldVid.muted ? '🔇 SOUND OFF' : '🔊 SOUND ON';
+      }
+      worldVid.play().catch(() => {});
+    } else {
+      if (worldVid) {
+        worldVid.pause();
+        worldVid.hidden = true;
+        worldVid.style.display = 'none';
+      }
+      if (worldSoundBtn) worldSoundBtn.hidden = true;
+      worldImg.hidden = false;
+      worldImg.style.display = 'block';
+      worldImg.src = slide.src;
+      worldImg.alt = `${f.name} — ${slide.title}`;
+    }
+
+    $('#pdp-world-eyebrow').textContent = `${slide.label} · ${current} OF ${total} · ${slide.title.toUpperCase()}`;
     roomBtns.forEach((b, i) => b.setAttribute('aria-selected', String(i === idx)));
   }
 
-  f.environments.forEach((room, idx) => {
+  if (worldSoundBtn && worldVid) {
+    worldSoundBtn.addEventListener('click', () => {
+      worldVid.muted = !worldVid.muted;
+      worldSoundBtn.textContent = worldVid.muted ? '🔇 SOUND OFF' : '🔊 SOUND ON';
+      if (!worldVid.muted) worldVid.play().catch(() => {});
+    });
+  }
+
+  worldSlides.forEach((slide, idx) => {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'pdp-room-btn';
     b.setAttribute('role', 'tab');
-    b.innerHTML = `<small>VIEW 0${idx + 1}</small><span>${room.title}</span>`;
-    b.addEventListener('click', () => selectRoom(idx));
+    b.innerHTML = `<small>${slide.type === 'video' ? '▶ ' : ''}${slide.label}</small><span>${slide.title}</span>`;
+    b.addEventListener('click', () => selectWorldSlide(idx));
     roomsGrid.append(b);
     roomBtns.push(b);
   });
-  selectRoom(0);
+  selectWorldSlide(0);
 
   // =========================================================================
   // 4. OLFACTORY PYRAMID — "One fragrance. Three acts." (03 - supporting elements)
@@ -298,9 +345,8 @@
   const museImg = $('#pdp-muse-img');
   const viewButtons = [
     { el: $('#btn-view-portrait'), src: f.muse.portrait, alt: `${f.muse.name} portrait for Sheba ${f.name}` },
-    { el: $('#btn-view-sheet'), src: f.muse.sheet, alt: `${f.muse.name} character study sheet` },
     { el: $('#btn-view-emblem-scene'), src: f.symbol.scene, alt: `${f.symbol.name} in ${f.worldTitle}` },
-  ];
+  ].filter((v) => v.el);
 
   function selectMuseView(idx) {
     museImg.src = viewButtons[idx].src;
@@ -308,7 +354,7 @@
     viewButtons.forEach((v, i) => v.el.setAttribute('aria-pressed', String(i === idx)));
   }
   viewButtons.forEach((v, i) => v.el.addEventListener('click', () => selectMuseView(i)));
-  selectMuseView(0);
+  if (viewButtons.length) selectMuseView(0);
 
   // =========================================================================
   // 6. THE OBJECT — 6-MOMENT UNBOXING SHOWCASE (20 - products)
@@ -355,39 +401,7 @@
   selectUnbox(0);
 
   // =========================================================================
-  // 7. CAMPAIGN FILM THEATER (18 - promos)
-  // =========================================================================
-  if (f.films.length) {
-    const filmSec = $('#film');
-    const video = $('#pdp-film-video');
-    const switcher = $('#pdp-film-switcher');
-    filmSec.hidden = false;
-
-    function loadFilm(idx) {
-      const item = f.films[idx];
-      video.pause();
-      video.poster = item.poster;
-      video.src = encodeURI(item.src);
-      switcher.querySelectorAll('button').forEach((b, i) => {
-        b.setAttribute('aria-pressed', String(i === idx));
-      });
-    }
-
-    if (f.films.length > 1) {
-      f.films.forEach((item, idx) => {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'filter-btn';
-        b.textContent = `Film ${idx === 0 ? 'I' : 'II'}`;
-        b.addEventListener('click', () => loadFilm(idx));
-        switcher.append(b);
-      });
-    }
-    loadFilm(0);
-  }
-
-  // =========================================================================
-  // 8. EDITORIAL VISUAL LOOKBOOK (05 - visuals)
+  // 7. EDITORIAL VISUAL LOOKBOOK (05 - visuals)
   // =========================================================================
   const lookbookGrid = $('#pdp-lookbook-grid');
   f.visuals.forEach((v, idx) => {
@@ -459,7 +473,7 @@
         },
         {
           q: 'Can I explore the other Sheba fragrances?',
-          a: 'Yes — explore Intrigue Pink, Dynasty Green, Intense Gold, and Enigma Peach below or return to the collection homepage.',
+          a: 'Yes — explore Intrigue, Dynasty, Intense, and Enigma below or return to the collection homepage.',
         },
       ],
     };
@@ -534,14 +548,4 @@
       `;
       moreGrid.append(card);
     });
-
-  // =========================================================================
-  // 11. CLOSING WARM PARCHMENT BAND
-  // =========================================================================
-  $('#pdp-closing-img').src = f.unboxing[2].src;
-  $('#pdp-closing-img').alt = `Sheba ${f.name} open presentation coffret`;
-  $('#pdp-closing-eyebrow').textContent = `${f.archiveNo || `CHAPTER ${f.roman}`} · ${f.name.toUpperCase()}`;
-  $('#pdp-closing-title').innerHTML = `${f.signature.replace(/(\S+)$/, '<em>$1</em>')}`;
-  $('#pdp-closing-copy').textContent = `${f.tag} ${f.closingCadence}`;
-  $('#pdp-closing-status').textContent = `${f.edition.toUpperCase()} · ${f.status.toUpperCase()}`;
 })();

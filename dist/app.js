@@ -27,7 +27,6 @@
             <h3>${f.name}</h3>
             <span class="world-card-meta">${f.worldTitle} · ${f.symbol.name}</span>
             <div class="world-card-price-row">
-              <span class="world-card-price" data-price-aed="${f.priceAED}">${archive.formatPrice(f.priceAED)}</span>
               <span class="world-card-cta">DISCOVER →</span>
             </div>
           </div>
@@ -144,7 +143,8 @@
     }
     $('#carousel-muse').textContent = f.muse.name;
     $('#carousel-totem').textContent = f.totem.name;
-    $('#carousel-status').textContent = f.status.toUpperCase();
+    const statusEl = $('#carousel-status');
+    if (statusEl) statusEl.textContent = f.status.toUpperCase();
     $('#carousel-cta').href = archive.productUrl(f);
     $('#carousel-cta-label').textContent = `DISCOVER ${f.name.toUpperCase()}`;
     carouselTabEls.forEach((b, i) => b.setAttribute('aria-selected', String(i === idx)));
@@ -267,7 +267,7 @@
   function renderPerfumerTable(animate = false) {
     const f = fragrances[tableFragIdx];
     const act = f.acts[tableActIdx];
-    $('#table-chapter').textContent = `CHAPTER ${f.roman} · ${archive.formatPrice(f.priceAED)} · ${f.status.toUpperCase()}`;
+    $('#table-chapter').textContent = `CHAPTER ${f.roman} · ${f.name.toUpperCase()}`;
     const creature = $('#table-creature');
     creature.src = f.totem.sprite;
     creature.alt = f.totem.name;
@@ -420,7 +420,6 @@
   // 4. MUSES & EMBLEMS CHRONICLE (01 - character & 02 - symbol)
   // =========================================================================
   let museIdx = 0;
-  let showingSheet = false;
   const musePillsWrap = $('#muse-pills');
   const musePillEls = [];
 
@@ -432,7 +431,6 @@
       b.textContent = f.muse.name;
       b.addEventListener('click', () => {
         museIdx = i;
-        showingSheet = false;
         renderMuseChronicle();
       });
       musePillsWrap.append(b);
@@ -443,10 +441,8 @@
   function renderMuseChronicle() {
     const f = fragrances[museIdx];
     const img = $('#muse-img');
-    img.src = showingSheet ? f.muse.sheet : f.muse.portrait;
-    img.alt = showingSheet
-      ? `${f.muse.name} character study sheet for Sheba ${f.name}`
-      : `${f.muse.name}, muse of Sheba ${f.name}`;
+    img.src = f.muse.portrait;
+    img.alt = `${f.muse.name}, muse of Sheba ${f.name}`;
     $('#muse-roman').textContent = f.roman;
     $('#muse-medallion-label').textContent = `THE SHEBA CHRONICLES · ${f.muse.name.toUpperCase()}`;
     $('#muse-quote').textContent = `“${f.muse.quote}”`;
@@ -461,14 +457,9 @@
     $('#muse-metric-totem').textContent = f.totem.name.replace(/^The\s+/i, '');
     $('#muse-cta').href = archive.productUrl(f);
     $('#muse-cta').textContent = `ENTER ${f.name.toUpperCase()} →`;
-    $('#muse-sheet-toggle').textContent = showingSheet ? 'VIEW EDITORIAL PORTRAIT' : 'VIEW CHARACTER SHEET';
     musePillEls.forEach((p, idx) => p.setAttribute('aria-pressed', String(idx === museIdx)));
   }
 
-  $('#muse-sheet-toggle')?.addEventListener('click', () => {
-    showingSheet = !showingSheet;
-    renderMuseChronicle();
-  });
   if (musePillsWrap) renderMuseChronicle();
 
   // =========================================================================
