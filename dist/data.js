@@ -446,6 +446,11 @@ window.SHEBA_ARCHIVE = {
         { title: 'Perfume & Jeweled Key', src: 'assets/products/dynasty-green/images/dynasty-green-campaign-07.jpg' },
         { title: 'Palace Garden Fountain', src: 'assets/products/dynasty-green/images/dynasty-green-campaign-08.jpg' },
       ],
+      carouselVideo: {
+        desktop: 'assets/products/dynasty-green/media/dynasty-green-film-02.mp4',
+        mobile: 'assets/products/dynasty-green/media/dynasty-green-film-02.mp4',
+        poster: 'assets/products/dynasty-green/images/dynasty-green-campaign-01.jpg',
+      },
       films: [
         {
           title: 'Chapter II — Dynasty Campaign Film',
