@@ -25,6 +25,15 @@
   --muted-dark: var(--misted-lilac);
   --ink: var(--plum-ink);
   --ink-muted: var(--dusk-plum);
+  --imperial-sheen:
+    radial-gradient(ellipse 72% 58% at 28% 12%, rgba(124, 58, 114, 0.24) 0%, transparent 66%),
+    linear-gradient(135deg, #1d0c1b 0%, #2c1429 48%, #1a0b18 100%);
+  --imperial-sheen-alt:
+    radial-gradient(ellipse 68% 54% at 76% 18%, rgba(124, 58, 114, 0.2) 0%, transparent 66%),
+    linear-gradient(155deg, #190a17 0%, #261123 52%, #160914 100%);
+  --coffret-surface: linear-gradient(180deg, #2a1428 0%, #371833 100%);
+  --coffret-sheen: inset 0 1px 0 rgba(234, 209, 155, 0.22);
+  --velvet-grain: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --hairline-gold: rgba(205, 162, 82, 0.34);
   --hairline-gold-strong: rgba(205, 162, 82, 0.62);
   --hairline-light: rgba(29, 12, 27, 0.16);
@@ -962,9 +971,38 @@ em,
    HOMEPAGE: SECTION 3 — FOUR WORLDS PORTRAIT GRID (Potion Paris #xmas-guides)
    =========================== */
 .worlds-band {
-  background: var(--burgundy);
+  position: relative;
+  overflow: hidden;
+  background: var(--imperial-sheen);
   padding: 84px 0 72px;
   border-bottom: 1px solid var(--hairline-gold);
+}
+
+.worlds-band::after,
+.collection-band::after,
+.ritual-band::after,
+.collection-return::after,
+.pdp-chronicle-section::after,
+.pdp-more-section::after,
+.site-footer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: var(--velvet-grain);
+  z-index: 0;
+}
+
+.worlds-band > *,
+.collection-band > *,
+.ritual-band > *,
+.collection-return > *,
+.pdp-chronicle-section > *,
+.pdp-more-section > *,
+.site-footer > * {
+  position: relative;
+  z-index: 1;
 }
 
 .section-header-left {
@@ -992,7 +1030,8 @@ em,
   display: flex;
   flex-direction: column;
   border: 1px solid var(--hairline-gold);
-  background: var(--obsidian);
+  background: var(--coffret-surface);
+  box-shadow: var(--coffret-sheen), 0 18px 40px rgba(0, 0, 0, 0.34);
   overflow: hidden;
   transition: border-color 0.25s ease, transform 0.3s ease;
 }
@@ -1132,8 +1171,11 @@ em,
    HOMEPAGE: SECTION 4 — FEATURED CAROUSEL & ARCHIVE SHELF
    =========================== */
 .collection-band {
-  background: var(--obsidian);
-  padding: 92px 0 0;
+  position: relative;
+  overflow: hidden;
+  background: var(--imperial-sheen-alt);
+  padding: 92px 0 88px;
+  border-bottom: 1px solid var(--hairline-gold);
 }
 
 .carousel-stage {
@@ -1204,7 +1246,8 @@ em,
   display: flex;
   flex-direction: column;
   justify-content: center;
-  background: var(--burgundy);
+  background: var(--coffret-surface);
+  box-shadow: var(--coffret-sheen);
   border-left: 1px solid var(--hairline-gold);
 }
 
@@ -1962,7 +2005,7 @@ em,
 .chronicle-band {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  background: var(--burgundy);
+  background: var(--imperial-sheen);
   border-bottom: 1px solid var(--hairline-gold);
 }
 
@@ -2153,7 +2196,9 @@ em,
    HOMEPAGE & PDP: UNBOXING RITUAL STEPPER
    =========================== */
 .ritual-band {
-  background: var(--obsidian);
+  position: relative;
+  overflow: hidden;
+  background: var(--imperial-sheen-alt);
   padding: 96px 0;
   border-bottom: 1px solid var(--hairline-gold);
 }
@@ -2636,7 +2681,9 @@ em,
    CLOSING CTA BAND (Potion Paris .collection-return)
    =========================== */
 .collection-return {
-  background: var(--burgundy);
+  position: relative;
+  overflow: hidden;
+  background: var(--imperial-sheen);
   border-bottom: 1px solid var(--hairline-gold);
   padding: 64px 0;
 }
@@ -3575,7 +3622,9 @@ em,
 
 /* PDP Section 4: Muse, Symbol & Totem Chronicle Split */
 .pdp-chronicle-section {
-  background: var(--burgundy);
+  position: relative;
+  overflow: hidden;
+  background: var(--imperial-sheen);
   padding: 92px 0;
   border-bottom: 1px solid var(--hairline-gold);
 }
@@ -3584,7 +3633,8 @@ em,
   display: grid;
   grid-template-columns: 0.95fr 1.05fr;
   border: 1px solid var(--hairline-gold);
-  background: var(--dark);
+  background: var(--coffret-surface);
+  box-shadow: var(--coffret-sheen);
 }
 
 .pdp-chronicle-left {
@@ -3972,7 +4022,9 @@ em,
 
 /* PDP Section 9: Cross-sell & Closing Warm Parchment Block */
 .pdp-more-section {
-  background: var(--obsidian);
+  position: relative;
+  overflow: hidden;
+  background: var(--imperial-sheen-alt);
   padding: 92px 0;
   border-bottom: 1px solid var(--hairline-gold);
 }
@@ -4157,9 +4209,12 @@ em,
    GLOBAL FOOTER (Potion Paris Layout in Sheba Obsidian & Gold)
    =========================== */
 .site-footer {
-  background: var(--obsidian);
+  position: relative;
+  overflow: hidden;
+  background: var(--imperial-sheen-alt);
   border-top: 1px solid var(--hairline-gold);
   color: var(--ivory);
+  padding-bottom: 44px;
 }
 
 .footer-inner {

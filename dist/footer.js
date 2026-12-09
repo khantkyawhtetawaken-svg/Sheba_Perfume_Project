@@ -492,7 +492,7 @@
             <a class="logo footer-logo" href="index.html" aria-label="Sheba home">
               <img class="footer-logo-img" src="assets/brand/logos/sheba-logo-gold.png" alt="SHEBA — A Scent Beyond Time">
             </a>
-            <p>Where Every Fragrance Holds a Secret. Four crystal flacons born from Arabian legend.</p>
+            <p>Four crystal flacons born from Arabian legend. 100 ml Eau de Parfum.</p>
             <span class="footer-edition-badge">MAISON SHEBA · 100ML EAU DE PARFUM</span>
           </div>
           <nav aria-label="The Fragrances">
@@ -570,7 +570,7 @@
     <button class="dialog-close" type="button" aria-label="Hide invitation">×</button>
     <p class="eyebrow">MAISON SHEBA · PRIVATE ARCHIVE</p>
     <h3 id="invite-dialog-title">Receive the next <em>release.</em></h3>
-    <p class="invite-copy">Enter your email for private restock invitations and new chapters from Maison Sheba.</p>
+    <p class="invite-copy">Join our private list for restock dates and new chapters. No spam, unsubscribe anytime.</p>
     <form class="invite-form">
       <label class="sr-only" for="invite-email">Email address</label>
       <input id="invite-email" type="email" autocomplete="email" placeholder="Enter your email address" required>
@@ -655,22 +655,22 @@
   if (!isSubscribed()) {
     if (wasDismissed()) {
       showInviteBadge();
-    } else if (footer && 'IntersectionObserver' in window) {
+    } else if (footer) {
       let triggered = false;
-      const inviteObs = new IntersectionObserver(
-        (entries) => {
-          if (triggered || !entries[0].isIntersecting) return;
+      const checkScrollEnd = () => {
+        if (triggered || window.scrollY < 400) return;
+        const rect = footer.getBoundingClientRect();
+        if (rect.height > 0 && rect.top <= window.innerHeight * 0.92) {
           triggered = true;
-          inviteObs.disconnect();
+          window.removeEventListener('scroll', checkScrollEnd);
           if (!document.querySelector('dialog[open]') && !isSubscribed() && !wasDismissed()) {
             inviteDialog.showModal();
           } else {
             showInviteBadge();
           }
-        },
-        { threshold: 0.15 }
-      );
-      inviteObs.observe(footer);
+        }
+      };
+      window.addEventListener('scroll', checkScrollEnd, { passive: true });
     }
   }
 
