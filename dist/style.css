@@ -2708,39 +2708,135 @@ em,
 .pdp-hero {
   display: grid;
   grid-template-columns: 1fr 1fr;
+  align-items: start;
   min-height: calc(100vh - var(--header-h) - 34px);
   border-bottom: 1px solid var(--hairline-gold);
 }
 
-/* Left Fixed-Size Gallery — 100% visible product (no zoom/crop) + cleanly separated thumbnail navigator */
+/* Left Louis Vuitton–Style Uniform 1:1 Single-Column Stack (Desktop) / 1:1 Snap-Carousel (Mobile) */
 .pdp-gallery-col {
   background: var(--parchment);
   color: var(--ink);
   padding: 0;
   display: flex;
   flex-direction: column;
-  min-height: 0;
+  min-width: 0;
 }
 
-.pdp-stage-frame {
+.pdp-editorial-stack {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  padding: 0;
+  background: var(--parchment);
+}
+
+.pdp-stack-item {
   position: relative;
-  border: 0;
-  background: var(--card-light);
-  width: 100%;
-  flex: 1 1 auto;
-  min-height: 540px;
+  margin: 0;
+  aspect-ratio: 1 / 1;
   overflow: hidden;
+  background: linear-gradient(180deg, #f6f3ee 0%, #ede7dd 100%);
+  border-bottom: 1px solid rgba(27, 8, 16, 0.08);
 }
 
-.pdp-stage-frame img {
-  position: absolute;
-  inset: 0;
+.pdp-stack-item.is-packshot {
+  background: #ffffff;
+}
+
+.pdp-stack-item.is-packshot img {
+  object-fit: contain;
+  padding: clamp(20px, 3vw, 44px);
+}
+
+.pdp-stack-media-btn {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: contain;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.pdp-stack-item img,
+.pdp-stack-item video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   object-position: center;
-  padding: clamp(18px, 2.5vw, 34px);
-  transition: opacity 0.25s ease;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pdp-stack-item.is-image:hover img {
+  transform: scale(1.025);
+}
+
+.pdp-stack-caption {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px;
+  background: rgba(27, 8, 16, 0.78);
+  border: 1px solid rgba(212, 175, 114, 0.35);
+  color: var(--ivory);
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.pdp-stack-caption span {
+  color: var(--gold-soft);
+}
+
+.pdp-stack-item:hover .pdp-stack-caption,
+.pdp-stack-item:focus-within .pdp-stack-caption {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.pdp-stack-video-controls {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 3;
+  display: flex;
+  gap: 8px;
+}
+
+.pdp-stack-sound-btn {
+  padding: 7px 12px;
+  border: 1px solid rgba(212, 175, 114, 0.55);
+  background: rgba(27, 8, 16, 0.78);
+  color: var(--ivory);
+  font-family: var(--sans);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+.pdp-stack-sound-btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.pdp-stack-sound-btn:hover {
+  background: rgba(27, 8, 16, 0.94);
+  border-color: var(--gold);
 }
 
 .pdp-chapter-badge {
@@ -2753,6 +2849,7 @@ em,
   background: rgba(244, 237, 226, 0.94);
   text-align: center;
   line-height: 1.1;
+  pointer-events: none;
 }
 
 .pdp-chapter-badge span {
@@ -2772,23 +2869,19 @@ em,
   color: var(--ink);
 }
 
-.pdp-gallery-controls {
-  flex-shrink: 0;
-  margin-top: 0;
-  padding: 16px clamp(16px, 2.4vw, 28px);
+.pdp-mobile-gallery-bar {
+  display: none;
+  padding: 14px 18px;
   background: var(--parchment);
   border-top: 1px solid var(--hairline-light-strong);
-  display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  position: relative;
-  z-index: 3;
 }
 
 .pdp-counter {
   font-family: var(--serif);
-  font-size: 24px;
+  font-size: 22px;
   color: var(--ink);
   white-space: nowrap;
   flex-shrink: 0;
@@ -2796,43 +2889,39 @@ em,
 
 .pdp-counter span {
   color: var(--ink-muted);
-  font-size: 15px;
+  font-size: 14px;
 }
 
-.pdp-thumbs {
+.pdp-mobile-dots {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: flex-end;
+  align-items: center;
   gap: 8px;
-  flex: 1;
 }
 
-.pdp-thumb {
-  width: 54px;
-  height: 54px;
-  flex-shrink: 0;
-  border: 1px solid var(--hairline-light);
-  padding: 3px;
-  background: #ffffff;
-  overflow: hidden;
-  transition: border-color 0.2s, box-shadow 0.2s;
+.pdp-mobile-dot {
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  transition: width 0.25s ease, background 0.25s ease;
 }
 
-.pdp-thumb[aria-pressed='true'] {
-  border: 2px solid var(--ink);
-  box-shadow: 0 2px 8px rgba(27, 8, 16, 0.16);
+.pdp-mobile-dot[aria-current='true'] {
+  width: 24px;
+  background: var(--ink);
 }
 
-.pdp-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-
-/* Right Deep Burgundy Buy-Box */
+/* Right Deep Burgundy Sticky Buy-Box */
 .pdp-buy-col {
+  position: sticky;
+  top: var(--header-h);
+  align-self: start;
+  min-height: calc(100vh - var(--header-h));
   background: var(--burgundy);
-  padding: clamp(36px, 4.5vw, 64px);
+  padding: clamp(32px, 4vw, 56px);
   display: flex;
   flex-direction: column;
   justify-content: center;
@@ -4740,10 +4829,43 @@ em,
   .pdp-hero {
     min-height: 0;
   }
-  .pdp-stage-frame {
-    flex: none;
+  .pdp-buy-col {
+    position: static;
     min-height: 0;
-    height: clamp(360px, 95vw, 520px);
+    border-left: 0;
+    border-top: 1px solid var(--hairline-gold);
+  }
+  .pdp-editorial-stack {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    gap: 0;
+    padding: 0;
+  }
+  .pdp-editorial-stack::-webkit-scrollbar {
+    display: none;
+  }
+  .pdp-stack-item {
+    display: block;
+    flex: 0 0 100%;
+    scroll-snap-align: start;
+    aspect-ratio: 1 / 1;
+    height: auto;
+    border-bottom: 0;
+  }
+  .pdp-stack-caption {
+    opacity: 1;
+    transform: none;
+  }
+  .pdp-mobile-gallery-bar {
+    display: flex;
+  }
+  /* Captions stay visible bottom-left on touch, so film controls go top-right */
+  .pdp-stack-video-controls {
+    top: 14px;
+    bottom: auto;
   }
   .pdp-chronicle-left {
     border-right: 0;

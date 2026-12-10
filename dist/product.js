@@ -18,7 +18,6 @@
   // =========================================================================
   // 1. ABOVE-THE-FOLD GALLERY & BUY-BOX
   // =========================================================================
-  $('#pdp-chapter-roman').textContent = f.roman;
   $('#pdp-eyebrow').textContent = f.archiveNo || `SIGNATURE COLLECTION · CHAPTER ${f.roman}`;
   $('#pdp-title').textContent = f.name;
   $('#pdp-tagline').textContent = f.tag;
@@ -54,31 +53,201 @@
     $('#pdp-teaser-title').textContent = `Step inside ${f.worldTitle}`;
   }
 
-  // Gallery thumbnails & counter
-  const heroImg = $('#pdp-hero-img');
-  const thumbsWrap = $('#pdp-thumbs');
+  // Uniform 1:1 Single-Column Vertical Stack (Desktop) / 1:1 Snap-Carousel (Mobile)
+  const stackEl = $('#pdp-editorial-stack');
   const counterEl = $('#pdp-gallery-counter');
-  const thumbBtns = [];
-
-  function selectGallerySlide(idx) {
-    const slide = f.gallery[idx];
-    heroImg.src = slide.src;
-    heroImg.alt = `Sheba ${f.name} — ${slide.label}`;
-    counterEl.innerHTML = `${String(idx + 1).padStart(2, '0')} <span>/ 0${f.gallery.length}</span>`;
-    thumbBtns.forEach((b, i) => b.setAttribute('aria-pressed', String(i === idx)));
-  }
+  const dotsWrap = $('#pdp-mobile-dots');
+  const totalSlides = f.gallery.length;
+  const totalStr = String(totalSlides).padStart(2, '0');
+  const lightboxItems = [];
+  const slideEls = [];
+  const dotBtns = [];
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   f.gallery.forEach((slide, idx) => {
-    const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'pdp-thumb';
-    btn.setAttribute('aria-label', slide.label);
-    btn.innerHTML = `<img src="${slide.src}" alt="" loading="lazy">`;
-    btn.addEventListener('click', () => selectGallerySlide(idx));
-    thumbsWrap.append(btn);
-    thumbBtns.push(btn);
+    const numStr = String(idx + 1).padStart(2, '0');
+    const isVideo = slide.type === 'video';
+    const isHeroPackshot = idx === 0;
+    const fig = document.createElement('figure');
+    fig.className = `pdp-stack-item${isHeroPackshot ? ' is-packshot' : ''}${isVideo ? ' is-video' : ' is-image'}`;
+
+    if (idx === 0) {
+      const badge = document.createElement('div');
+      badge.className = 'pdp-chapter-badge';
+      badge.innerHTML = `<span>CHAPTER</span><strong>${f.roman}</strong>`;
+      fig.append(badge);
+    }
+
+    if (isVideo) {
+      // The films are 10–22 MB: load nothing until the slide is near view,
+      // play only while it is mostly visible, and never autoplay for
+      // visitors who ask for reduced motion.
+      const vid = document.createElement('video');
+      vid.dataset.src = encodeURI(slide.src);
+      if (slide.poster) vid.poster = slide.poster;
+      vid.muted = true;
+      vid.loop = true;
+      vid.playsInline = true;
+      vid.preload = 'none';
+      vid.setAttribute('aria-label', `Sheba ${f.name} — ${slide.label}`);
+      fig.append(vid);
+
+      const controls = document.createElement('div');
+      controls.className = 'pdp-stack-video-controls';
+
+      const playBtn = document.createElement('button');
+      playBtn.type = 'button';
+      playBtn.className = 'pdp-stack-sound-btn';
+
+      const soundBtn = document.createElement('button');
+      soundBtn.type = 'button';
+      soundBtn.className = 'pdp-stack-sound-btn';
+      soundBtn.setAttribute('aria-pressed', 'false');
+      soundBtn.textContent = 'Sound off';
+      soundBtn.setAttribute('aria-label', 'Campaign film sound');
+
+      // userPaused: the visitor stopped the film, so scrolling must not restart it.
+      let userPaused = reducedMotion;
+      let inView = false;
+      const ensureSrc = () => {
+        if (!vid.src) {
+          vid.src = vid.dataset.src;
+          vid.preload = 'auto';
+        }
+      };
+      const syncPlayBtn = () => {
+        playBtn.textContent = vid.paused ? 'Play film' : 'Pause';
+        playBtn.setAttribute('aria-label', vid.paused ? 'Play campaign film' : 'Pause campaign film');
+      };
+      const tryPlay = () => {
+        ensureSrc();
+        vid.play().catch(() => {});
+      };
+      vid.addEventListener('play', syncPlayBtn);
+      vid.addEventListener('pause', syncPlayBtn);
+      syncPlayBtn();
+
+      playBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (vid.paused) {
+          userPaused = false;
+          tryPlay();
+        } else {
+          userPaused = true;
+          vid.pause();
+        }
+      });
+      soundBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        vid.muted = !vid.muted;
+        soundBtn.textContent = vid.muted ? 'Sound off' : 'Sound on';
+        soundBtn.setAttribute('aria-pressed', String(!vid.muted));
+        if (!vid.muted && vid.paused) {
+          userPaused = false;
+          tryPlay();
+        }
+      });
+
+      controls.append(playBtn, soundBtn);
+      fig.append(controls);
+
+      if ('IntersectionObserver' in window) {
+        // Fetch the file a little before it scrolls in…
+        new IntersectionObserver(
+          (entries, obs) => {
+            if (entries.some((en) => en.isIntersecting)) {
+              ensureSrc();
+              obs.disconnect();
+            }
+          },
+          { rootMargin: '400px' }
+        ).observe(fig);
+        // …and play only while at least half of it is on screen.
+        new IntersectionObserver(
+          (entries) => {
+            entries.forEach((en) => {
+              inView = en.isIntersecting && en.intersectionRatio >= 0.5;
+              if (inView && !userPaused) tryPlay();
+              else if (!inView && !vid.paused) vid.pause();
+            });
+          },
+          { threshold: [0, 0.5, 1] }
+        ).observe(fig);
+      } else if (!reducedMotion) {
+        tryPlay();
+      }
+    } else {
+      const lbIndex = lightboxItems.length;
+      lightboxItems.push({ src: slide.src, title: `${f.name} — ${slide.label}` });
+
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'pdp-stack-media-btn';
+      btn.setAttribute('aria-label', `Zoom ${f.name} — ${slide.label}`);
+      btn.innerHTML = `<img src="${slide.src}" alt="Sheba ${f.name} — ${slide.label}"${idx === 0 ? ' fetchpriority="high"' : ' loading="lazy"'}>`;
+      btn.addEventListener('click', () => {
+        if (window.openShebaLightbox) {
+          window.openShebaLightbox(lightboxItems, lbIndex);
+        }
+      });
+      fig.append(btn);
+    }
+
+    const cap = document.createElement('figcaption');
+    cap.className = 'pdp-stack-caption';
+    cap.innerHTML = `<span>${numStr}</span>${slide.label}`;
+    fig.append(cap);
+
+    stackEl.append(fig);
+    slideEls.push(fig);
+
+    if (dotsWrap) {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'pdp-mobile-dot';
+      dot.setAttribute('aria-label', `View ${numStr} of ${totalStr}: ${slide.label}`);
+      // Scroll the carousel itself: scrollIntoView would also move the page.
+      dot.addEventListener('click', () => goToSlide(idx));
+      dotsWrap.append(dot);
+      dotBtns.push(dot);
+    }
   });
-  selectGallerySlide(0);
+
+  function updateMobileGalleryIndicator(activeIdx) {
+    if (counterEl) {
+      counterEl.innerHTML = `${String(activeIdx + 1).padStart(2, '0')} <span>/ ${totalStr}</span>`;
+    }
+    dotBtns.forEach((d, i) => {
+      if (i === activeIdx) d.setAttribute('aria-current', 'true');
+      else d.removeAttribute('aria-current');
+    });
+  }
+
+  function goToSlide(idx) {
+    stackEl.scrollTo({
+      left: idx * stackEl.clientWidth,
+      behavior: reducedMotion ? 'auto' : 'smooth',
+    });
+  }
+
+  updateMobileGalleryIndicator(0);
+
+  if (stackEl) {
+    let scrollRaf = null;
+    stackEl.addEventListener(
+      'scroll',
+      () => {
+        if (scrollRaf) return;
+        scrollRaf = requestAnimationFrame(() => {
+          scrollRaf = null;
+          const w = stackEl.clientWidth || 1;
+          const idx = Math.max(0, Math.min(totalSlides - 1, Math.round(stackEl.scrollLeft / w)));
+          updateMobileGalleryIndicator(idx);
+        });
+      },
+      { passive: true }
+    );
+  }
 
   // Price & Save/Notify syncing across Buy-box, Closing band, and Sticky Tab
   function syncPriceAndActions() {
