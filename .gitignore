@@ -13,3 +13,7 @@ dist/assets/secret garden scroll/
 # Exclude legacy/stray local directories
 sheba-site/
 sheba-project/
+
+# Locally installed AI agent skills (third-party tooling, not part of the site)
+.agents/
+skills-lock.json
